@@ -74,6 +74,7 @@ const SECTIONS: Section[] = [
           { value: "system", label: "settings.language.system" },
           { value: "en", label: "settings.language.en" },
           { value: "de", label: "settings.language.de" },
+          { value: "es", label: "settings.language.es" },
         ],
       },
       {

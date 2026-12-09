@@ -48,7 +48,7 @@ interface WindowState {
 }
 
 interface Settings {
-  /** UI language: "system" (OS locale) | "en" | "de". */
+  /** UI language: "system" (OS locale) | "en" | "de" | "es". */
   language: LangPref;
   theme: ThemePref;
   /** Default writing direction for new tabs; per-file direction lives on each tab. */

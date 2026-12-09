@@ -80,7 +80,7 @@ impl Default for ShortcutSettings {
 #[serde(default)]
 pub struct Settings {
     // --- hand-editable preferences ---
-    /// UI language: "system" (OS locale) | "en" | "de"
+    /// UI language: "system" (OS locale) | "en" | "de" | "es"
     pub language: String,
     /// "system" | "light" | "dark", or the file name of a colour theme (bundled or in the `Themes` folder)
     pub theme: String,

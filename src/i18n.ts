@@ -5,8 +5,8 @@
 //
 // No app imports — this is a leaf module.
 
-export type LangPref = "system" | "en" | "de";
-export type Lang = "en" | "de";
+export type LangPref = "system" | "en" | "de" | "es";
+export type Lang = "en" | "de" | "es";
 
 const EN = {
   "toolbar.about.title": "About Mowl",
@@ -133,6 +133,7 @@ const EN = {
   "settings.language.system": "System",
   "settings.language.en": "English",
   "settings.language.de": "Deutsch",
+  "settings.language.es": "Español",
   "settings.theme": "Theme",
   "settings.theme.system": "System",
   "settings.theme.light": "Light",
@@ -306,6 +307,7 @@ const DE: Partial<Record<I18nKey, string>> = {
   "settings.language.system": "System",
   "settings.language.en": "English",
   "settings.language.de": "Deutsch",
+  "settings.language.es": "Español",
   "settings.theme": "Erscheinungsbild",
   "settings.theme.system": "System",
   "settings.theme.light": "Hell",
@@ -352,14 +354,189 @@ const DE: Partial<Record<I18nKey, string>> = {
   "settings.accent.clear": "Zurücksetzen",
 };
 
-const DICT: Record<Lang, Partial<Record<I18nKey, string>>> = { en: EN, de: DE };
+const ES: Partial<Record<I18nKey, string>> = {
+  "toolbar.about.title": "Acerca de Mowl",
+  "toolbar.open.title": "Nuevo / Abrir",
+  "toolbar.open.aria": "Nuevo archivo o abrir archivo",
+  "toolbar.save.title": "Guardar",
+  "toolbar.save.aria": "Guardar",
+  "toolbar.export.title": "Exportar a HTML / PDF",
+  "toolbar.export.aria": "Exportar",
+  "toolbar.source.title": "Editar código Markdown",
+  "toolbar.sourceBack.title": "Volver a la vista con formato",
+  "toolbar.source.aria": "Alternar vista de código fuente",
+  "toolbar.width.title": "Ancho completo / columna de lectura",
+  "toolbar.narrower.title": "Columna de lectura más estrecha",
+  "toolbar.wider.title": "Columna de lectura más ancha",
+  "toolbar.widthSlider.title": "Ancho de la columna de lectura",
+  "toolbar.ltr.title": "De izquierda a derecha",
+  "toolbar.ltr.aria": "Texto de izquierda a derecha",
+  "toolbar.rtl.title": "De derecha a izquierda",
+  "toolbar.rtl.aria": "Texto de derecha a izquierda",
+  "toolbar.theme.aria": "Cambiar tema",
+  "toolbar.settings.title": "Configuración",
+  "toolbar.settings.aria": "Configuración",
+
+  "menu.new": "Nuevo",
+  "menu.open": "Abrir…",
+  "menu.exportHtml": "Como HTML…",
+  "menu.exportPdf": "Como PDF…",
+
+  "about.tagline": "Editor Markdown WYSIWYG portable",
+  "about.credit": "por Ali Naderi · Licencia MIT",
+  "about.close": "Cerrar",
+
+  "doc.untitled": "Sin título",
+
+  "tab.close": "Cerrar pestaña",
+  "tab.new": "Nueva pestaña",
+
+  "block.text": "Texto",
+  "block.h1": "Encabezado 1",
+  "block.h2": "Encabezado 2",
+  "block.h3": "Encabezado 3",
+  "block.bulletList": "Lista con viñetas",
+  "block.numberedList": "Lista numerada",
+  "block.quote": "Cita",
+  "block.codeBlock": "Bloque de código",
+  "block.table": "Tabla",
+  "block.image": "Imagen",
+  "block.divider": "Divisor",
+  "block.insertAbove": "Insertar línea arriba",
+  "block.insertBelow": "Insertar línea abajo",
+  "block.duplicate": "Duplicar",
+  "block.delete": "Eliminar",
+
+  "find.find": "Buscar",
+  "find.replace": "Reemplazar",
+  "find.replaceWith": "Reemplazar con",
+  "find.prev": "Coincidencia anterior",
+  "find.next": "Siguiente coincidencia",
+  "find.prev.title": "Coincidencia anterior (Mayús+Enter)",
+  "find.next.title": "Siguiente coincidencia (Enter)",
+  "find.matchCase": "Distinguir mayúsculas y minúsculas",
+  "find.close": "Cerrar (Esc)",
+  "find.replaceBtn": "Reemplazar",
+  "find.all": "Todo",
+
+  "emoji.search": "Buscar emoji…",
+  "emoji.noMatches": "Sin coincidencias",
+
+  "theme.label.system": "Tema: sistema — clic para claro",
+  "theme.label.light": "Tema: claro — clic para oscuro",
+  "theme.label.dark": "Tema: oscuro — clic para sistema",
+
+  "dialog.discardChanges": "¿Descartar los cambios sin guardar en {name}?",
+  "dialog.unsavedQuit": "Hay cambios sin guardar. ¿Salir sin guardar?",
+  "dialog.htmlExported": "HTML exportado.",
+  "dialog.startupFailed": "Error al iniciar: {err}",
+  "dialog.readonlyHint": "La carpeta del programa es de solo lectura — configuración guardada en {path}",
+
+  "editor.placeholder": "Escribe aquí — «/» para bloques, el botón ⠿ para cambiar el bloque actual",
+  "editor.highlight": "Resaltar",
+
+  "settings.title": "Configuración",
+  "settings.savedNote": "Los cambios se guardan de inmediato.",
+  "settings.fileAt": "settings.toml: {path}",
+  "settings.section.appearance": "Idioma y apariencia",
+  "settings.section.editor": "Editor",
+  "settings.section.behavior": "Comportamiento",
+  "settings.section.fonts": "Fuentes",
+  "settings.section.shortcuts": "Atajos de teclado",
+  "update.dot": "actualización disponible",
+  "update.check": "Buscar actualizaciones",
+  "update.checking": "Comprobando…",
+  "update.latest": "Mowl está actualizado.",
+  "update.available": "La versión {version} está disponible.",
+  "update.seeAbout": "Abre Acerca de para instalarla.",
+  "update.download": "Descargar actualización",
+  "update.downloading": "Descargando…",
+  "update.ready": "La versión {version} se descargó y verificó. Reinicia Mowl para instalarla.",
+  "update.restart": "Reiniciar y actualizar",
+  "update.install": "Ejecutar instalador",
+  "update.releasePage": "Notas de la versión",
+  "update.failed": "Error al actualizar: {err}",
+  "update.unsavedInstall": "Hay cambios sin guardar. ¿Instalar la actualización de todos modos? Se perderán los cambios sin guardar.",
+  "update.reason.scoop": "Instalado con Scoop — actualiza con: scoop update mowl",
+  "update.reason.managed": "Esta copia se gestiona por otro medio (carpeta de compilación o instalador MSI) — obtén la actualización en la página de lanzamientos.",
+  "update.reason.unsigned": "La descarga firmada de esta versión aún no está publicada — inténtalo más tarde o usa la página de lanzamientos.",
+  "update.reason.arch": "No hay actualización automática para esta compilación — usa la página de lanzamientos.",
+  "update.reason.readonly": "Esta carpeta es de solo lectura, así que Mowl no puede reemplazarse a sí mismo — usa la página de lanzamientos.",
+  "settings.autoUpdate": "Buscar actualizaciones automáticamente",
+  "settings.checkNow": "Comprobar ahora",
+  "image.alignLeft": "Alinear a la izquierda",
+  "image.alignCenter": "Centrar",
+  "image.alignRight": "Alinear a la derecha",
+  "image.scale": "Escala, relativa al tamaño original",
+  "image.delete": "Quitar imagen",
+  "settings.section.system": "Sistema",
+  "settings.openWith": "Añadir Mowl al menú «Abrir con» para archivos Markdown",
+  "settings.openWith.hint": "Solo en Windows. Luego elige Mowl en Abrir con → Elegir otra aplicación → Siempre para establecerlo como predeterminado.",
+  "settings.openWith.register": "Registrar",
+  "settings.openWith.remove": "Quitar",
+
+  "settings.language": "Idioma",
+  "settings.language.system": "Sistema",
+  "settings.language.en": "English",
+  "settings.language.de": "Deutsch",
+  "settings.language.es": "Español",
+  "settings.theme": "Tema",
+  "settings.theme.system": "Sistema",
+  "settings.theme.light": "Claro",
+  "settings.theme.dark": "Oscuro",
+  "settings.theme.hint": "más temas en la carpeta Themes junto a settings.toml",
+  "settings.direction": "Dirección de escritura",
+  "settings.direction.hint": "predeterminada para archivos nuevos (cada archivo conserva la suya)",
+  "settings.direction.ltr": "De izquierda a derecha",
+  "settings.direction.rtl": "De derecha a izquierda",
+  "settings.spellcheck": "Subrayado de corrección ortográfica en el editor",
+  "settings.quitOnEscape": "Pulsar Esc para salir de la aplicación",
+  "settings.alwaysShowTabbar": "Mostrar siempre la barra de pestañas (incluso con un solo archivo)",
+  "settings.printPageNumbers": "Imprimir números de página",
+  "settings.openLastSession": "Reabrir las pestañas de la sesión anterior al iniciar",
+  "settings.showPath": "Mostrar la ruta completa del archivo en la barra de título",
+  "settings.sourceHighlight": "Resaltado de sintaxis en la vista de código fuente",
+  "settings.diagramEngine": "Motor de diagramas (bloques Mermaid)",
+  "settings.diagramEngine.hint": "Pele es pequeño y rápido y dibuja con los colores del tema; si no puede dibujar un diagrama, Mermaid toma el relevo.",
+  "settings.diagramEngine.pele": "Pele (recomendado)",
+  "settings.diagramEngine.mermaid": "Mermaid",
+  "settings.listMarker": "Marcador de lista con viñetas (al guardar)",
+  "settings.editorFont": "Fuente del editor",
+  "settings.editorFont.placeholder": "predeterminada del sistema",
+  "settings.editorFontSize": "Tamaño de fuente del editor (px)",
+  "settings.sourceFont": "Fuente de la vista de código",
+  "settings.sourceFont.placeholder": "monoespaciada del sistema",
+  "settings.sourceFontSize": "Tamaño de fuente del código (px)",
+  "settings.shortcut.newTab": "Nueva pestaña",
+  "settings.shortcut.open": "Abrir",
+  "settings.shortcut.save": "Guardar",
+  "settings.shortcut.saveAs": "Guardar como",
+  "settings.shortcut.closeTab": "Cerrar pestaña",
+  "settings.shortcut.export": "Exportar a HTML / PDF",
+  "settings.shortcut.toggleSource": "Alternar vista de código fuente",
+  "settings.shortcut.find": "Buscar",
+  "settings.shortcut.replace": "Reemplazar",
+  "settings.shortcut.emoji": "Selector de emojis",
+  "settings.shortcut.settings": "Configuración",
+  "settings.shortcut.capture": "Pulsa el atajo…",
+  "settings.shortcut.cancelHint": "Pulsa Esc para cancelar",
+  "settings.shortcut.conflict": "Ya está en uso",
+  "settings.shortcut.invalid": "Requiere Ctrl/Cmd o Alt; las teclas reservadas no están permitidas",
+  "settings.accent": "Color de acento",
+  "settings.accent.clear": "Restablecer",
+};
+
+const DICT: Record<Lang, Partial<Record<I18nKey, string>>> = { en: EN, de: DE, es: ES };
 
 let current: Lang = "en";
 const listeners = new Set<() => void>();
 
 export function resolveLang(pref: LangPref): Lang {
   if (pref === "system") {
-    return navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
+    const nav = navigator.language.toLowerCase();
+    if (nav.startsWith("de")) return "de";
+    if (nav.startsWith("es")) return "es";
+    return "en";
   }
   return pref;
 }

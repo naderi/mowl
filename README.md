@@ -190,10 +190,10 @@ with **Settings → System → Check for updates automatically** or
 `auto_check_updates = false`. **Settings → System** also has a
 *Check now* button.
 
-### 🌍 English and Deutsch
+### 🌍 English, Deutsch, and Español
 
-The interface is available in **English and German**, following the OS language
-by default (`language = "system" | "en" | "de"`, switchable in the settings
+The interface is available in **English, German, and Spanish**, following the OS language
+by default (`language = "system" | "en" | "de" | "es"`, switchable in the settings
 screen).
 
 ## Screenshots
@@ -263,7 +263,7 @@ the OS config directory as a fallback. The top section is meant for hand editing
 and is reloaded live:
 
 ```toml
-language = "system"         # system (follow the OS) | en | de
+language = "system"         # system (follow the OS) | en | de | es
 theme = "system"            # system | light | dark | a theme file name, e.g. "github-dark"
 direction = "ltr"           # ltr | rtl
 spellcheck = true
