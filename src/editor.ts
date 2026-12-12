@@ -2,13 +2,19 @@
 // swapped in place (tabbed editing keeps a single instance — see tabs.ts).
 import { invoke } from "@tauri-apps/api/core";
 import { Crepe } from "@milkdown/crepe";
-import { commandsCtx } from "@milkdown/kit/core";
+import {
+  commandsCtx,
+  editorStateOptionsCtx,
+  editorViewCtx,
+  parserCtx,
+  prosePluginsCtx,
+  schemaCtx,
+} from "@milkdown/kit/core";
+import { EditorState } from "@milkdown/kit/prose/state";
 import { isMarkSelectedCommand } from "@milkdown/kit/preset/commonmark";
 import { highlightMark, highlightSchema, toggleHighlightCommand } from "./highlight-mark";
 import { isMermaidLanguage, renderMermaid } from "./mermaid";
 import "@milkdown/crepe/theme/common/style.css";
-import { replaceAll } from "@milkdown/kit/utils";
-import { editorViewCtx } from "@milkdown/kit/core";
 import type { EditorView } from "@milkdown/kit/prose/view";
 
 import { linkFromClipboard } from "./link-clipboard";
@@ -179,7 +185,27 @@ export class Editor {
 
   /** Replace the whole document without tearing the instance down. */
   setContent(markdown: string): void {
-    this.crepe?.editor.action(replaceAll(markdown, true));
+    this.crepe?.editor.action((ctx) => {
+      const view = ctx.get(editorViewCtx);
+      const doc = ctx.get(parserCtx)(markdown);
+      if (!doc) return;
+      const schema = ctx.get(schemaCtx);
+      const plugins = ctx.get(prosePluginsCtx);
+      const overrideOptions = ctx.get(editorStateOptionsCtx);
+      let state = EditorState.create(overrideOptions({ schema, doc, plugins }));
+      // `EditorState.create()` skips plugins' `appendTransaction` hooks
+      // (trailing paragraph, `prosemirror-tables`' `fixTables`, ordered-list
+      // label sync, etc.). Settle them in memory before mounting so
+      // `adoptNormalized()` sees the final document, undo history starts empty,
+      // and NodeViews mount only once.
+      const settled = state.apply(state.tr);
+      if (!settled.doc.eq(state.doc)) {
+        state = EditorState.create(
+          overrideOptions({ schema, doc: settled.doc, plugins }),
+        );
+      }
+      view.updateState(state);
+    });
     this.resolveRawHtmlImages();
   }
 
