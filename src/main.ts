@@ -370,15 +370,6 @@ function loadedText(path: string, text: string): string {
   return text;
 }
 
-async function fileReadable(path: string): Promise<boolean> {
-  try {
-    await invoke<string>("read_document", { path });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 // --- tab wiring -------------------------------------------------------------
 
 tabBar.onStructureChange = () => persistSoon();
@@ -1241,32 +1232,51 @@ async function restoreWindow(): Promise<void> {
   }
 }
 
-async function restoreTabs(): Promise<void> {
+async function restoreTabs(openWith: string | null): Promise<void> {
   if (settings.open_last_session === false) {
+    if (openWith) {
+      await openPath(openWith);
+      if (tabBar.tabs.length > 0) return;
+    }
     tabBar.add(null, "");
     return;
   }
 
   const files = settings.open_files ?? [];
   const dirs = settings.open_dirs ?? [];
-  const readable: { path: string; dir: "ltr" | "rtl" | null }[] = [];
-  for (let i = 0; i < files.length; i++) {
-    if (files[i] && (await fileReadable(files[i]))) {
-      const d = dirs[i];
-      readable.push({ path: files[i], dir: d === "ltr" || d === "rtl" ? d : null });
-    }
+  const loaded = await Promise.all(
+    files.map(async (path, i) => {
+      if (!path) return null;
+      try {
+        const raw = await invoke<string>("read_document", { path });
+        const text = loadedText(path, raw);
+        const d = dirs[i];
+        return {
+          path,
+          text,
+          dir: d === "ltr" || d === "rtl" ? d : detectDirection(text),
+        };
+      } catch {
+        return null;
+      }
+    }),
+  );
+
+  for (const item of loaded) {
+    if (item) tabBar.add(item.path, item.text, false, item.dir);
   }
 
-  if (readable.length === 0) {
+  if (openWith) {
+    await openPath(openWith);
+    if (tabBar.active) return;
+  }
+
+  if (tabBar.tabs.length === 0) {
     tabBar.add(null, "");
     return;
   }
 
-  for (const { path, dir } of readable) {
-    const text = loadedText(path, await invoke<string>("read_document", { path }));
-    tabBar.add(path, text, false, dir ?? detectDirection(text));
-  }
-  const idx = Math.min(Math.max(settings.active_tab ?? 0, 0), readable.length - 1);
+  const idx = Math.min(Math.max(settings.active_tab ?? 0, 0), tabBar.tabs.length - 1);
   tabBar.activate(tabBar.tabs[idx].id);
 }
 
@@ -1288,7 +1298,13 @@ async function bootstrap(): Promise<void> {
   applyAppearance();
   sourceHl.setEnabled(settings.source_highlight ?? true);
   setDiagramEngine(settings.diagram_engine);
-  settingsPanel.setThemes(await loadColourThemes());
+  const usesBuiltInTheme =
+    settings.theme === "system" ||
+    settings.theme === "light" ||
+    settings.theme === "dark";
+  if (!usesBuiltInTheme) {
+    settingsPanel.setThemes(await loadColourThemes());
+  }
   applyThemeSetting();
   editor.setListMarker(settings.list_marker);
   tabBar.setAlwaysShow(settings.always_show_tabbar);
@@ -1384,10 +1400,11 @@ async function bootstrap(): Promise<void> {
   // stuck hidden in the taskbar.
   await restoreWindow();
 
-  await restoreTabs();
+  await restoreTabs(payload.open_with);
 
-  // A file passed on the command line (double-click / "Open with").
-  if (payload.open_with) await openPath(payload.open_with);
+  if (usesBuiltInTheme) {
+    void loadColourThemes().then((list) => settingsPanel.setThemes(list));
+  }
 
   // Further "open with" launches are routed here by the single-instance plugin.
   void listen<string>("open-file", async (e) => {
