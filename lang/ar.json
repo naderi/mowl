@@ -121,6 +121,7 @@
   "settings.direction.rtl": "من اليمين إلى اليسار",
   "settings.spellcheck": "خطوط متعرجة للأخطاء الإملائية في المحرر",
   "settings.quitOnEscape": "الخروج من التطبيق بالضغط على Esc",
+  "settings.quitOnLastTab": "الخروج من التطبيق عند إغلاق آخر تبويب",
   "settings.alwaysShowTabbar": "إظهار شريط التبويبات دائمًا (حتى مع ملف واحد)",
   "settings.printPageNumbers": "طباعة أرقام الصفحات",
   "settings.openLastSession": "إعادة فتح تبويبات الجلسة السابقة عند بدء التشغيل",

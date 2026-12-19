@@ -121,6 +121,7 @@
   "settings.direction.rtl": "दाएँ से बाएँ",
   "settings.spellcheck": "संपादक में वर्तनी जाँच की लहरदार रेखाएँ",
   "settings.quitOnEscape": "Esc दबाने पर ऐप बंद करें",
+  "settings.quitOnLastTab": "आखिरी टैब बंद करने पर ऐप बंद करें",
   "settings.alwaysShowTabbar": "टैब बार हमेशा दिखाएँ (एक फ़ाइल होने पर भी)",
   "settings.printPageNumbers": "पृष्ठ संख्या प्रिंट करें",
   "settings.openLastSession": "शुरू होने पर पिछले सत्र के टैब फिर से खोलें",

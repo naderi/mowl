@@ -121,6 +121,7 @@
   "settings.direction.rtl": "מימין לשמאל",
   "settings.spellcheck": "קו תחתון לשגיאות איות בעורך",
   "settings.quitOnEscape": "יציאה מהיישום בלחיצה על Esc",
+  "settings.quitOnLastTab": "יציאה מהיישום בעת סגירת הלשונית האחרונה",
   "settings.alwaysShowTabbar": "הצג תמיד את סרגל הלשוניות (גם עם קובץ אחד)",
   "settings.printPageNumbers": "הדפסת מספרי עמודים",
   "settings.openLastSession": "פתיחה מחדש של לשוניות ההפעלה הקודמת בעת ההפעלה",

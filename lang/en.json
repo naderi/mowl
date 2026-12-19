@@ -121,6 +121,7 @@
   "settings.direction.rtl": "Right-to-left",
   "settings.spellcheck": "Spell-check squiggles in the editor",
   "settings.quitOnEscape": "Press Esc to quit the app",
+  "settings.quitOnLastTab": "Quit the app when closing the last tab",
   "settings.alwaysShowTabbar": "Always show the tab bar (even with one file)",
   "settings.printPageNumbers": "Print page numbers",
   "settings.openLastSession": "Reopen the previous session's tabs on startup",

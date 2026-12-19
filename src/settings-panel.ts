@@ -20,6 +20,7 @@ export interface PanelSettings {
   direction: string;
   spellcheck: boolean;
   quit_on_escape: boolean;
+  quit_on_last_tab: boolean;
   always_show_tabbar: boolean;
   print_page_numbers: boolean;
   open_last_session: boolean;
@@ -130,6 +131,11 @@ const SECTIONS: Section[] = [
     title: "settings.section.behavior",
     fields: [
       { key: "quit_on_escape", kind: "checkbox", label: "settings.quitOnEscape" },
+      {
+        key: "quit_on_last_tab",
+        kind: "checkbox",
+        label: "settings.quitOnLastTab",
+      },
       {
         key: "always_show_tabbar",
         kind: "checkbox",

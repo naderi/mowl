@@ -93,6 +93,8 @@ pub struct Settings {
     pub spellcheck: bool,
     /// When true, pressing Esc quits the app.
     pub quit_on_escape: bool,
+    /// When true, closing the last tab quits the app instead of opening a blank one.
+    pub quit_on_last_tab: bool,
     /// Bullet-list marker written on save: "*", "-" or "+".
     pub list_marker: String,
     /// Show the full file path (not just the file name) in the editor header.
@@ -146,6 +148,7 @@ impl Default for Settings {
             direction: "ltr".to_string(),
             spellcheck: true,
             quit_on_escape: false,
+            quit_on_last_tab: false,
             list_marker: "*".to_string(),
             show_path: false,
             source_highlight: true,
@@ -259,8 +262,10 @@ mod tests {
     fn settings_round_trip_through_toml() {
         let mut s = Settings::default();
         s.shortcuts.save = "Mod+Alt+S".to_string();
+        s.quit_on_last_tab = true;
         let raw = toml::to_string_pretty(&s).unwrap();
         let back: Settings = toml::from_str(&raw).unwrap();
+        assert!(back.quit_on_last_tab);
         assert_eq!(back.shortcuts.save, "Mod+Alt+S");
         assert_eq!(back.shortcuts.toggle_source, "Mod+Shift+C");
         assert_eq!(back.shortcuts.next_tab, "Mod+Tab");
@@ -283,6 +288,7 @@ find = \"Mod+G\"
         let s: Settings = toml::from_str("theme = \"dark\"
 ").unwrap();
         assert_eq!(s.shortcuts.open, "Mod+O");
+        assert!(!s.quit_on_last_tab);
         assert_eq!(s.shortcuts.next_tab, "Mod+Tab");
         assert_eq!(s.shortcuts.prev_tab, "Mod+Shift+Tab");
     }

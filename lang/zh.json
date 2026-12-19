@@ -121,6 +121,7 @@
   "settings.direction.rtl": "从右到左",
   "settings.spellcheck": "在编辑器中显示拼写检查波浪线",
   "settings.quitOnEscape": "按 Esc 退出应用",
+  "settings.quitOnLastTab": "关闭最后一个标签页时退出应用",
   "settings.alwaysShowTabbar": "始终显示标签栏（即使只有一个文件）",
   "settings.printPageNumbers": "打印页码",
   "settings.openLastSession": "启动时重新打开上次会话的标签页",

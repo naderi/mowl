@@ -121,6 +121,7 @@
   "settings.direction.rtl": "De derecha a izquierda",
   "settings.spellcheck": "Subrayado de corrección ortográfica en el editor",
   "settings.quitOnEscape": "Pulsar Esc para salir de la aplicación",
+  "settings.quitOnLastTab": "Cerrar la aplicación al cerrar la última pestaña",
   "settings.alwaysShowTabbar": "Mostrar siempre la barra de pestañas (incluso con un solo archivo)",
   "settings.printPageNumbers": "Imprimir números de página",
   "settings.openLastSession": "Reabrir las pestañas de la sesión anterior al iniciar",
