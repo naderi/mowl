@@ -181,6 +181,8 @@ entfernbar. (Windows erlaubt es Programmen nicht, sich selbst zum Standard zu
 machen; einmal im „Öffnen mit"‑Dialog *Immer* wählen.) Wird die Exe verschoben,
 repariert Mowl die Registrierung beim nächsten Start.
 
+**Kommandozeile:** `Mowl.exe datei.md:ZEILE:SPALTE` (oder `--goto ZEILE:SPALTE datei.md`, `-g`) öffnet die Datei mit dem Cursor in dieser Zeile und Spalte des Markdown‑Quelltexts — im Editor und in der Quelltext‑Ansicht. Andere Programme können so ihre Cursorposition übergeben, z. B. MowlView mit `EditorArgs="%FILE%:%LINE%:%COL%"`. Ein laufendes Mowl übernimmt die Datei (und die Position).
+
 ### ⚙️ Einstellungen, per GUI oder Datei
 
 Jede Einstellung lässt sich in der App ändern — der Einstellungen-Knopf in der

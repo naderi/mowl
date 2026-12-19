@@ -166,6 +166,8 @@ Markdown files — per user, no admin rights, and fully removable again. (Window
 never lets a program make itself the default; choose *Always* once in the "Open
 with" dialog.) If you move the exe, Mowl repairs the registration on next start.
 
+**Command line:** `Mowl.exe file.md:LINE:COL` (or `--goto LINE:COL file.md`, `-g`) opens the file with the cursor at that line and column of the Markdown source — in the editor and in the source view. Other programs can use it to hand over their cursor position, e.g. MowlView with `EditorArgs="%FILE%:%LINE%:%COL%"`. A running Mowl takes the file (and the position) over.
+
 ### ⚙️ Settings, GUI or file
 
 Every setting can be changed from an in‑app screen — the settings button in the

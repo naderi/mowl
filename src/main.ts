@@ -102,6 +102,9 @@ interface SettingsPayload {
   portable: boolean;
   location: string;
   open_with: string | null;
+  /** Cursor position that came with it on the command line (file:LINE:COL), from 1. */
+  open_line: number | null;
+  open_col: number | null;
   version: string;
 }
 
@@ -584,6 +587,38 @@ async function openPath(path: string): Promise<void> {
   }
 
   persistSoon();
+}
+
+/** Put the cursor at line `line`, column `col` (from 1) of the active document's file — both in the editor and in the source view. */
+async function gotoSource(line: number, col: number | null): Promise<void> {
+  const tab = tabBar.active;
+  if (!tab) return;
+  let md = tab.saved;
+  if (tab.path && !tab.dirty) {
+    try {
+      md = loadedText(tab.path, await invoke<string>("read_document", { path: tab.path }));
+    } catch {
+      /* use the loaded text */
+    }
+  }
+  const lines = md.split("\n");
+  const ln = Math.min(Math.max(line, 1), lines.length) - 1;
+  const c = Math.max(0, (col ?? 1) - 1);
+  // the editor lays out after the document is mounted
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  if (sourceMode) {
+    let off = 0;
+    for (let i = 0; i < ln; i++) off += lines[i].length + 1;
+    off += Math.min(c, lines[ln].replace(/\r$/, "").length);
+    sourceEl.focus();
+    sourceEl.setSelectionRange(off, off);
+    const range = sourceEl.scrollHeight - sourceEl.clientHeight;
+    sourceEl.scrollTop = Math.max(0, Math.min(range, (ln / Math.max(1, lines.length)) * sourceEl.scrollHeight - sourceEl.clientHeight / 2));
+    return;
+  }
+  if (!editor.gotoSource(md, ln, c)) {
+    applyScrollFraction(ln / Math.max(1, lines.length - 1)); // not found in the rendered text: by the relative position
+  }
 }
 
 async function openDialog(): Promise<void> {
@@ -1486,14 +1521,16 @@ async function bootstrap(): Promise<void> {
   await restoreWindow();
 
   await restoreTabs(payload.open_with);
+  if (payload.open_with && payload.open_line) await gotoSource(payload.open_line, payload.open_col);
 
   if (usesBuiltInTheme) {
     void loadColourThemes().then((list) => settingsPanel.setThemes(list));
   }
 
   // Further "open with" launches are routed here by the single-instance plugin.
-  void listen<string>("open-file", async (e) => {
-    await openPath(e.payload);
+  void listen<{ path: string; line: number | null; col: number | null }>("open-file", async (e) => {
+    await openPath(e.payload.path);
+    if (e.payload.line) await gotoSource(e.payload.line, e.payload.col);
     try {
       await win.unminimize();
       await win.setFocus();

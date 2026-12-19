@@ -10,7 +10,7 @@ import {
   prosePluginsCtx,
   schemaCtx,
 } from "@milkdown/kit/core";
-import { EditorState } from "@milkdown/kit/prose/state";
+import { EditorState, TextSelection } from "@milkdown/kit/prose/state";
 import { isMarkSelectedCommand } from "@milkdown/kit/preset/commonmark";
 import { highlightMark, highlightSchema, toggleHighlightCommand } from "./highlight-mark";
 import { isMermaidLanguage, renderMermaid } from "./mermaid";
@@ -258,6 +258,51 @@ export class Editor {
     if (!view) return;
     view.dispatch(view.state.tr.insertText(text));
     view.focus();
+  }
+
+  /** Put the cursor where line `line` (0-based), column `col` (0-based) of the Markdown file `md` is. The rendered line is looked up in
+   *  the document (the same text, the n-th time it occurs); false if it was not found. */
+  gotoSource(md: string, line: number, col: number): boolean {
+    const view = this.view();
+    if (!view) return false;
+    const lines = md.split("\n").map((l) => l.replace(/\r$/, ""));
+    line = Math.min(Math.max(line, 0), lines.length - 1);
+    const plain = (s: string): { text: string; prefix: number } => {
+      const m = /^(\s*(?:>\s*)*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[[ xX]\]\s+)?(?:#{1,6}\s+)?)/.exec(s);
+      const prefix = m ? m[1].length : 0;
+      const text = s
+        .slice(prefix)
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/<[^>]*>/g, "")
+        .replace(/[*_~`=]/g, "")
+        .trim();
+      return { text, prefix };
+    };
+    // a blank or markup-only line: use the closest text line above it
+    let at = line;
+    while (at > 0 && !plain(lines[at]).text) at--;
+    const target = plain(lines[at]);
+    if (!target.text) return false;
+    let nth = 0;
+    for (let i = 0; i <= at; i++) if (plain(lines[i]).text === target.text) nth++;
+    let offset = at === line ? plain(lines[line].slice(0, col)).text.length : 0;
+    let seen = 0;
+    let found = -1;
+    view.state.doc.descendants((node, pos) => {
+      if (found >= 0) return false;
+      if (!node.isTextblock) return true;
+      const text = node.textContent;
+      const i = text.indexOf(target.text);
+      if (i >= 0 && ++seen === nth) {
+        found = pos + 1 + Math.min(text.length, i + offset);
+      }
+      return false;
+    });
+    if (found < 0) return false;
+    const sel = TextSelection.near(view.state.doc.resolve(found));
+    view.dispatch(view.state.tr.setSelection(sel).scrollIntoView());
+    view.focus();
+    return true;
   }
 
   /** Viewport rectangle of the caret, for anchoring popups. */

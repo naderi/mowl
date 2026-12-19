@@ -6,7 +6,7 @@ use tauri::State;
 use crate::settings::Settings;
 use crate::shell_integration::{self, OpenWithStatus};
 use crate::update::{self, PreparedUpdate, UpdateInfo};
-use crate::{assets, export, file_arg, langs, mdfmt, themes, AppState};
+use crate::{assets, export, langs, open_arg, mdfmt, themes, AppState};
 
 #[derive(Serialize)]
 pub struct SettingsPayload {
@@ -17,6 +17,9 @@ pub struct SettingsPayload {
     pub location: String,
     /// A file passed on the command line ("Open with" / double-click), if any.
     pub open_with: Option<String>,
+    /// Cursor position given with it (`file:LINE:COL` or `--goto LINE:COL`), 1-based.
+    pub open_line: Option<usize>,
+    pub open_col: Option<usize>,
     /// App version (`CARGO_PKG_VERSION`), for the About panel.
     pub version: String,
 }
@@ -24,11 +27,14 @@ pub struct SettingsPayload {
 #[tauri::command]
 pub fn get_settings(state: State<AppState>) -> SettingsPayload {
     let store = state.store.lock().unwrap();
+    let open = open_arg(&std::env::args().collect::<Vec<_>>());
     SettingsPayload {
         settings: store.load(),
         portable: store.portable,
         location: store.path.display().to_string(),
-        open_with: file_arg(&std::env::args().collect::<Vec<_>>()),
+        open_with: open.as_ref().map(|o| o.path.clone()),
+        open_line: open.as_ref().and_then(|o| o.line),
+        open_col: open.as_ref().and_then(|o| o.col),
         version: env!("CARGO_PKG_VERSION").to_string(),
     }
 }
