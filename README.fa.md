@@ -281,6 +281,7 @@ theme = "system"            # system | light | dark | a theme file name, e.g. "g
 direction = "ltr"           # ltr | rtl  (default for new tabs; direction is per file)
 spellcheck = true
 quit_on_escape = false      # press Esc to quit
+quit_on_last_tab = false    # closing the last tab quits instead of opening a blank tab
 list_marker = "*"           # bullet-list marker on save: * | - | +
 show_path = false           # show the full file path in the title bar, not just the name
 source_highlight = true     # colour Markdown syntax in the source view

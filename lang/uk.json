@@ -121,6 +121,7 @@
   "settings.direction.rtl": "Справа наліво",
   "settings.spellcheck": "Підкреслення орфографічних помилок у редакторі",
   "settings.quitOnEscape": "Виходити з програми за клавішею Esc",
+  "settings.quitOnLastTab": "Виходити з програми при закритті останньої вкладки",
   "settings.alwaysShowTabbar": "Завжди показувати панель вкладок (навіть для одного файлу)",
   "settings.printPageNumbers": "Друкувати номери сторінок",
   "settings.openLastSession": "Під час запуску відкривати вкладки попереднього сеансу",

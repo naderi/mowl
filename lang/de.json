@@ -121,6 +121,7 @@
   "settings.direction.rtl": "Rechts nach links",
   "settings.spellcheck": "Rechtschreib-Wellenlinien im Editor",
   "settings.quitOnEscape": "Mit Esc die App beenden",
+  "settings.quitOnLastTab": "App beenden, wenn der letzte Tab geschlossen wird",
   "settings.alwaysShowTabbar": "Tab-Leiste immer zeigen (auch bei einer Datei)",
   "settings.printPageNumbers": "Seitenzahlen drucken",
   "settings.openLastSession": "Tabs der letzten Sitzung beim Start wieder öffnen",

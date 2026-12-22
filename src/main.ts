@@ -58,6 +58,7 @@ interface Settings {
   direction: "ltr" | "rtl";
   spellcheck: boolean;
   quit_on_escape: boolean;
+  quit_on_last_tab: boolean;
   /** Bullet-list marker written on save: "*", "-" or "+". */
   list_marker: ListMarker;
   /** Show the full file path (not just the name) in the editor header. */
@@ -325,6 +326,7 @@ function updateTitle(): void {
 }
 
 function persistSoon(): void {
+  if (closing) return; // quitting: the session was already written
   const withPath = tabBar.tabs.filter((t) => t.path);
   settings.open_files = withPath.map((t) => t.path as string);
   settings.open_dirs = withPath.map((t) => t.direction);
@@ -413,6 +415,15 @@ tabBar.onCloseRequest = async (tab: Tab) => {
     );
     if (!discard) return;
   }
+  if (closing || !tabBar.tabs.some((x) => x.id === tab.id)) return; // the dialog was open for a while
+  if (settings.quit_on_last_tab && tabBar.tabs.length <= 1) {
+    // closing the last tab on purpose: do not reopen it with the next start
+    settings.open_files = [];
+    settings.open_dirs = [];
+    settings.active_tab = 0;
+    await quitApp(true);
+    return;
+  }
   tabBar.remove(tab.id);
   persistSoon();
 };
@@ -484,7 +495,7 @@ settingsPanel.onChange = (key: SettingKey, value) => {
     case "accent":
       applyAppearance();
       break;
-    // direction / quit_on_escape / open_last_session: no immediate effect
+    // direction / quit_on_escape / quit_on_last_tab / open_last_session: no immediate effect
   }
   persistSoon();
 };
@@ -1234,11 +1245,12 @@ async function captureGeometry(): Promise<void> {
 
 let closing = false;
 
-/** Save geometry + settings and close, asking about unsaved changes first. */
-async function quitApp(): Promise<void> {
+/** Save geometry + settings and close, asking about unsaved changes first
+ *  (unless the caller already asked, e.g. when the last tab is closed). */
+async function quitApp(alreadyAsked = false): Promise<void> {
   if (closing) return;
   closing = true;
-  if (tabBar.tabs.some((tab) => tab.dirty)) {
+  if (!alreadyAsked && tabBar.tabs.some((tab) => tab.dirty)) {
     const quit = await ask(t("dialog.unsavedQuit"), {
       title: "Mowl",
       kind: "warning",
@@ -1447,6 +1459,7 @@ async function bootstrap(): Promise<void> {
     settings.direction = ext.direction;
     settings.spellcheck = ext.spellcheck;
     settings.quit_on_escape = ext.quit_on_escape;
+    settings.quit_on_last_tab = ext.quit_on_last_tab;
     settings.show_path = ext.show_path;
     settings.source_highlight = ext.source_highlight;
     sourceHl.setEnabled(settings.source_highlight);

@@ -121,6 +121,7 @@
   "settings.direction.rtl": "Da destra a sinistra",
   "settings.spellcheck": "Sottolineatura degli errori ortografici nell’editor",
   "settings.quitOnEscape": "Esci dall’app con Esc",
+  "settings.quitOnLastTab": "Esci dall’app alla chiusura dell’ultima scheda",
   "settings.alwaysShowTabbar": "Mostra sempre la barra delle schede (anche con un solo file)",
   "settings.printPageNumbers": "Stampa i numeri di pagina",
   "settings.openLastSession": "Riapri all’avvio le schede della sessione precedente",

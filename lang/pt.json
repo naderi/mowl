@@ -121,6 +121,7 @@
   "settings.direction.rtl": "Da direita para a esquerda",
   "settings.spellcheck": "Sublinhado de erros ortográficos no editor",
   "settings.quitOnEscape": "Pressionar Esc para sair do aplicativo",
+  "settings.quitOnLastTab": "Sair do aplicativo ao fechar a última aba",
   "settings.alwaysShowTabbar": "Sempre mostrar a barra de abas (mesmo com um só arquivo)",
   "settings.printPageNumbers": "Imprimir números de página",
   "settings.openLastSession": "Reabrir as abas da sessão anterior ao iniciar",

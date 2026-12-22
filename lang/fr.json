@@ -121,6 +121,7 @@
   "settings.direction.rtl": "De droite à gauche",
   "settings.spellcheck": "Soulignement des fautes d’orthographe dans l’éditeur",
   "settings.quitOnEscape": "Quitter l’application avec Échap",
+  "settings.quitOnLastTab": "Quitter l’application à la fermeture du dernier onglet",
   "settings.alwaysShowTabbar": "Toujours afficher la barre d’onglets (même avec un seul fichier)",
   "settings.printPageNumbers": "Imprimer les numéros de page",
   "settings.openLastSession": "Rouvrir les onglets de la session précédente au démarrage",

@@ -121,6 +121,7 @@
   "settings.direction.rtl": "راست به چپ",
   "settings.spellcheck": "خط‌کشی غلط‌های املایی در ویرایشگر",
   "settings.quitOnEscape": "خروج از برنامه با فشردن Esc",
+  "settings.quitOnLastTab": "خروج از برنامه هنگام بستن آخرین زبانه",
   "settings.alwaysShowTabbar": "همیشه نوار زبانه‌ها را نشان بده (حتی با یک فایل)",
   "settings.printPageNumbers": "چاپ شماره صفحه‌ها",
   "settings.openLastSession": "هنگام شروع، زبانه‌های نشست قبلی را دوباره باز کن",
