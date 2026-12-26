@@ -5,6 +5,39 @@
   --bar-fg: #59636e;
   --border: #d1d9e0;
   --hover: #eaeef2;
+  --code-bg: #f6f8fa;
+  --code-border: #d8dee4;
+  --code-active-line: rgba(175, 184, 193, 0.2);
+  --tok-comment: #6e7781;
+  --tok-comment-italic: italic;
+  --tok-string: #0a3069;
+  --tok-escape: #0550ae;
+  --tok-number: #0550ae;
+  --tok-literal: #0550ae;
+  --tok-keyword: #cf222e;
+  --tok-control: #cf222e;
+  --tok-operator: #cf222e;
+  --tok-storage: #cf222e;
+  --tok-type: #953800;
+  --tok-func: #8250df;
+  --tok-variable: #1f2328;
+  --tok-property: #0550ae;
+  --tok-attribute: #0550ae;
+  --tok-tag: #116329;
+  --tok-punctuation: #57606a;
+  --tok-meta: #9a6700;
+  --tok-annotation: #cf222e;
+  --tok-heading: #0550ae;
+  --tok-heading-bold: bold;
+  --tok-strong: #1f2328;
+  --tok-strong-bold: bold;
+  --tok-emphasis: #1f2328;
+  --tok-emphasis-italic: italic;
+  --tok-link: #0969da;
+  --tok-inserted: #116329;
+  --tok-deleted: #82071e;
+  --tok-changed: #9a6700;
+  --tok-invalid: #cf222e;
   --editor-font-size: 16px;
   --source-font-size: 15px;
   color-scheme: light;
@@ -16,6 +49,35 @@
   --bar-fg: #9198a1;
   --border: #2f2f2f;
   --hover: #2a2a2a;
+  --code-bg: #22252a;
+  --code-border: #323740;
+  --code-active-line: rgba(110, 118, 129, 0.16);
+  --tok-comment: #8b949e;
+  --tok-string: #a5d6ff;
+  --tok-escape: #79c0ff;
+  --tok-number: #79c0ff;
+  --tok-literal: #79c0ff;
+  --tok-keyword: #ff7b72;
+  --tok-control: #ff7b72;
+  --tok-operator: #ff7b72;
+  --tok-storage: #ff7b72;
+  --tok-type: #ffa657;
+  --tok-func: #d2a8ff;
+  --tok-variable: #e6edf3;
+  --tok-property: #79c0ff;
+  --tok-attribute: #79c0ff;
+  --tok-tag: #7ee787;
+  --tok-punctuation: #9da7b3;
+  --tok-meta: #e3b341;
+  --tok-annotation: #ff7b72;
+  --tok-heading: #79c0ff;
+  --tok-strong: #e6edf3;
+  --tok-emphasis: #e6edf3;
+  --tok-link: #58a6ff;
+  --tok-inserted: #7ee787;
+  --tok-deleted: #ffa198;
+  --tok-changed: #e3b341;
+  --tok-invalid: #ffa198;
   color-scheme: dark;
 }
 
@@ -193,7 +255,100 @@ body {
   --crepe-base-font-size: var(--editor-font-size, 16px);
   --crepe-font-default: var(--editor-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
   --crepe-font-title: var(--editor-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  --crepe-font-code: var(--source-font, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
   --crepe-color-primary: var(--accent, #4a7dff);
+}
+
+/* Code blocks: crisp framed surface, consistent font and CodeMirror chrome across
+   built-in light/dark and VS Code colour themes (replaces Crepe's default oneDark). */
+#editor .milkdown .milkdown-code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  padding: 8px 16px 14px;
+  margin: 12px 0;
+}
+#editor .milkdown .milkdown-code-block .cm-editor {
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--crepe-font-code);
+  font-size: calc(var(--editor-font-size, 16px) * 0.875);
+  line-height: 1.6;
+}
+#editor .milkdown .milkdown-code-block .cm-scroller {
+  font-family: inherit;
+}
+#editor .milkdown .milkdown-code-block .cm-content {
+  caret-color: var(--fg);
+}
+#editor .cm-cursor,
+#editor .cm-dropCursor {
+  border-left-color: var(--fg);
+}
+#editor .milkdown .milkdown-code-block .cm-gutters {
+  background: transparent;
+  color: var(--bar-fg);
+  border-right: none;
+  padding-right: 6px;
+}
+#editor .milkdown .milkdown-code-block .cm-lineNumbers .cm-gutterElement {
+  opacity: 0.65;
+  font-size: 0.88em;
+}
+#editor .milkdown .milkdown-code-block .cm-activeLine {
+  background: var(--code-active-line);
+  border-radius: 3px;
+}
+#editor .milkdown .milkdown-code-block .cm-activeLineGutter {
+  background: transparent;
+  color: var(--fg);
+}
+#editor .cm-editor .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent, #4a7dff) 20%, transparent);
+}
+#editor .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent, #4a7dff) 30%, transparent);
+}
+#editor .milkdown .milkdown-code-block .cm-matchingBracket {
+  background: color-mix(in srgb, var(--accent, #4a7dff) 20%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent, #4a7dff) 45%, transparent);
+  border-radius: 2px;
+}
+#editor .milkdown .milkdown-code-block .cm-foldPlaceholder {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--bar-fg);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+#editor .milkdown .milkdown-code-block .tools .language-button {
+  background: transparent;
+  color: var(--bar-fg);
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+#editor .milkdown .milkdown-code-block:hover .tools .language-button,
+#editor .milkdown .milkdown-code-block:focus-within .tools .language-button {
+  opacity: 1;
+}
+#editor .milkdown .milkdown-code-block .tools .language-button:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+#editor .milkdown .milkdown-code-block .tools .tools-button-group button {
+  background: var(--bg);
+  color: var(--bar-fg);
+  border: 1px solid var(--border);
+}
+#editor .milkdown .milkdown-code-block .tools .tools-button-group button svg {
+  fill: currentColor;
+}
+#editor .milkdown .milkdown-code-block .tools .tools-button-group button:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+#editor .milkdown .milkdown-code-block:focus-within .tools .tools-button-group > button {
+  opacity: 1;
 }
 
 /* Code stays left-to-right even when the document is RTL. */

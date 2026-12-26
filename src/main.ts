@@ -10,7 +10,6 @@ import { TabBar, baseName, type Tab } from "./tabs";
 import { attachSourceHighlight } from "./source-highlight";
 import {
   applyTheme,
-  isColourTheme,
   loadColourThemes,
   nextTheme,
   onSystemThemeChange,
@@ -243,22 +242,9 @@ function toggleColumn(): void {
   persistSoon();
 }
 
-/** Apply the theme setting; code blocks switch between CodeMirror's own colours and the colour theme's, which needs a rebuilt editor. */
+/** Apply the theme setting (code blocks react live via `--tok-*` CSS variables). */
 function applyThemeSetting(): void {
   applyTheme(settings.theme);
-  const changed = editor.setColourCode(isColourTheme(settings.theme));
-  if (changed && !sourceMode && /^\s*(```|~~~)/m.test(editor.getMarkdown())) {
-    switching++;
-    void editor
-      .reload()
-      .then(() => {
-        applyDirection(tabBar.active?.direction ?? "ltr");
-        editor.setSpellcheck(settings.spellcheck);
-      })
-      .finally(() => {
-        switching = Math.max(0, switching - 1);
-      });
-  }
 }
 
 function applyDirection(dir: "ltr" | "rtl"): void {

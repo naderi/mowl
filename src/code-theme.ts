@@ -1,6 +1,7 @@
-// Syntax colours of code blocks for colour themes: a CodeMirror highlight style
-// whose colours are the --tok-* custom properties that theme.ts sets from the
-// theme's token rules, so switching themes needs no new editor.
+// Syntax colours for code blocks: a CodeMirror highlight style backed by the
+// --tok-* custom properties defined for built-in light/dark themes in styles.css
+// and overridden by VS Code colour themes in theme.ts, so switching themes needs
+// no editor rebuild.
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags as t } from "@lezer/highlight";
 import type { Tag } from "@lezer/highlight";
@@ -34,15 +35,15 @@ const KINDS: [string, Tag[]][] = [
   ["invalid", [t.invalid]],
 ];
 
-/** Highlighting that follows the active colour theme; replaces CodeMirror's default colours. */
+/** Highlighting that follows the active theme via `--tok-*` CSS variables; replaces Crepe's default oneDark theme. */
 export function colourThemeHighlighting(): ReturnType<typeof syntaxHighlighting> {
   return syntaxHighlighting(
     HighlightStyle.define(
       KINDS.map(([name, tags]) => ({
         tag: tags,
         color: `var(--tok-${name})`,
-        fontStyle: `var(--tok-${name}-italic)`,
-        fontWeight: `var(--tok-${name}-bold)`,
+        fontStyle: `var(--tok-${name}-italic, normal)`,
+        fontWeight: `var(--tok-${name}-bold, normal)`,
       })),
     ),
   );

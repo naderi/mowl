@@ -82,11 +82,6 @@ function colourThemeFor(pref: ThemePref): ColourTheme | undefined {
   return colourThemes.find((t) => t.id === pref.toLowerCase());
 }
 
-/** Whether `pref` names a colour theme that is available (its code colours are active). */
-export function isColourTheme(pref: ThemePref): boolean {
-  return colourThemeFor(pref) !== undefined;
-}
-
 /** Foreground and font style of the most specific rule for `scope` ("keyword.control" falls back to "keyword"). */
 function tokenStyle(theme: ColourTheme, scope: string): { fg?: string; style?: string } {
   let best = -1;
@@ -123,6 +118,9 @@ function themeCss(theme: ColourTheme): string {
     `--border:${border}`,
     `--hover:${hover}`,
     `--accent:${accent}`,
+    `--code-bg:${mix(theme.dark ? 6 : 4)}`,
+    `--code-border:${mix(theme.dark ? 14 : 12)}`,
+    `--code-active-line:${c["editor.lineHighlightBackground"] ?? mix(6)}`,
   ];
   for (const [name, scope] of Object.entries(TOKEN_SCOPES)) {
     const { fg: tokFg, style } = tokenStyle(theme, scope);
@@ -154,9 +152,6 @@ function themeCss(theme: ColourTheme): string {
     `:root[data-theme][data-colour-theme]{${root.join(";")};color-scheme:${theme.dark ? "dark" : "light"}}`,
     `#editor .milkdown{${crepe.join(";")}}`,
     sel ? `#editor ::selection,#source::selection{background:${sel}}` : "",
-    // CodeMirror's built-in light colours for the current line and selection would clash on dark themes
-    `#editor .cm-activeLine{background:${mix(6)}}`,
-    `#editor .cm-activeLineGutter{background:${mix(6)};color:${fg}}`,
     sel
       ? `#editor .cm-editor .cm-selectionBackground,#editor .cm-editor.cm-focused>.cm-scroller>.cm-selectionLayer .cm-selectionBackground{background:${sel}}`
       : "",
