@@ -143,10 +143,7 @@ Helles und dunkles Theme, folgt standardmäßig dem Betriebssystem, mit manuelle
 Umschalter. Editor‑Schrift, Schriftgröße, Quelltext‑Schrift und Akzentfarbe sind
 konfigurierbar.
 
-Zusätzlich lassen sich in den Einstellungen Farb‑Themes wählen: GitHub Light und GitHub Dark liegen bei.
-Ein Theme färbt Fenster, Editor und die Syntax von Codeblöcken. Beliebige Standard‑Farb‑Themes von VS Code
-(`.json`) kannst du hinzufügen, indem du sie in den Ordner `Themes` neben der `settings.toml` legst; nicht
-benötigte kannst du dort löschen.
+Zusätzlich lassen sich im Abschnitt **Themes** der Einstellungen getrennte Farb‑Themes für den hellen und den dunklen Modus wählen, sodass `system` und der Umschalter zwischen deinen bevorzugten hellen und dunklen Themes wechseln. Mehrere helle und dunkle Presets (GitHub Light/Dark, Catppuccin Latte/Mocha, Solarized Light, One Light, Dracula, Nord) liegen bei. Ein Theme färbt Fenster, Editor und die Syntax von Codeblöcken. Beliebige Standard‑Farb‑Themes von VS Code (`.json`) kannst du hinzufügen, indem du sie in den Ordner `Themes` neben der `settings.toml` legst; nicht benötigte kannst du dort löschen.
 
 ### 🧩 Rohes HTML, dargestellt
 
@@ -300,7 +297,9 @@ Abschnitt ist für die Bearbeitung von Hand gedacht und wird live neu geladen
 
 ```toml
 language = "system"         # system (follow the OS) | a language code: en, de, es, fr, …
-theme = "system"            # system | light | dark | a theme file name, e.g. "github-dark"
+theme = "system"            # system | light | dark (oder direkt ein Theme-Dateiname)
+light_theme = ""            # Farb-Theme für den hellen Modus ("" = Standard, z. B. "catppuccin-latte")
+dark_theme = ""             # Farb-Theme für den dunklen Modus ("" = Standard, z. B. "catppuccin-mocha")
 direction = "ltr"           # ltr | rtl  (default for new tabs; direction is per file)
 spellcheck = true
 quit_on_escape = false      # press Esc to quit

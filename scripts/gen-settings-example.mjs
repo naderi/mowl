@@ -21,7 +21,9 @@ const CONTENT = `# Mowl — example configuration
 # button in the toolbar, or Ctrl/Cmd+,).
 
 language = "system"         # "system" (follow the OS) | a language code: "en", "de", "es", …
-theme = "system"            # "system" | "light" | "dark" | a theme file name from the Themes folder, e.g. "github-dark"
+theme = "system"            # "system" | "light" | "dark" (or a legacy theme file name directly)
+light_theme = ""            # colour theme for light mode ("" = default Light, or e.g. "github-light", "catppuccin-latte")
+dark_theme = ""             # colour theme for dark mode ("" = default Dark, or e.g. "github-dark", "dracula")
 direction = "ltr"           # "ltr" | "rtl" — default for new tabs (each file keeps its own direction)
 spellcheck = true           # spell-check squiggles in the WYSIWYG editor
 quit_on_escape = false      # when true, pressing Esc quits the app

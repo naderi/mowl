@@ -12,11 +12,14 @@ import {
   type ShortcutAction,
   type ShortcutSettings,
 } from "./shortcuts";
+import type { ThemeOption } from "./theme";
 
 /** The subset of `Settings` (main.ts) the panel reads/writes. */
 export interface PanelSettings {
   language: string;
   theme: string;
+  light_theme: string;
+  dark_theme: string;
   direction: string;
   spellcheck: boolean;
   quit_on_escape: boolean;
@@ -60,8 +63,11 @@ interface Section {
   fields: Field[];
 }
 
-/** Colour themes (bundled + the user's Themes folder), listed after System / Light / Dark. */
-let colourThemes: { id: string; name: string }[] = [];
+/** Colour themes (bundled + the user's Themes folder), split into Light and Dark in the Themes section. */
+let colourThemes: ThemeOption[] = [];
+
+const DEFAULT_LIGHT_SWATCHES: [string, string, string, string] = ["#ffffff", "#1f2328", "#4a7dff", "#cf222e"];
+const DEFAULT_DARK_SWATCHES: [string, string, string, string] = ["#1a1a1a", "#e6edf3", "#4a7dff", "#ff7b72"];
 
 const SECTIONS: Section[] = [
   {
@@ -73,17 +79,6 @@ const SECTIONS: Section[] = [
         label: "settings.language",
         options: [
           { value: "system", label: "settings.language.system" },
-        ],
-      },
-      {
-        key: "theme",
-        kind: "select",
-        label: "settings.theme",
-        hint: "settings.theme.hint",
-        options: [
-          { value: "system", label: "settings.theme.system" },
-          { value: "light", label: "settings.theme.light" },
-          { value: "dark", label: "settings.theme.dark" },
         ],
       },
       {
@@ -224,6 +219,8 @@ export class SettingsPanel {
   onOpenWithToggle: () => void | Promise<void> = async () => {};
   /** Run an update check; resolves to a one-line result to show next to the button. */
   onCheckUpdates: () => Promise<string> = async () => "";
+  /** Reload colour themes from the Themes folder. */
+  onReloadThemes: () => void | Promise<void> = async () => {};
   /** Return focus to the editor after closing. */
   onClose: () => void = () => {};
 
@@ -271,7 +268,7 @@ export class SettingsPanel {
     this.refresh();
   }
 
-  setThemes(list: { id: string; name: string }[]): void {
+  setThemes(list: ThemeOption[]): void {
     colourThemes = list;
     this.#build();
     this.refresh();
@@ -358,6 +355,7 @@ export class SettingsPanel {
     }
     const auto = this.#el.querySelector<HTMLInputElement>('[data-key="auto_check_updates"]');
     if (auto) auto.checked = Boolean(s.auto_check_updates);
+    this.#syncThemes(s);
   }
 
   /** Re-label everything after a language change. */
@@ -389,14 +387,15 @@ export class SettingsPanel {
     head.append(h, x);
     card.appendChild(head);
 
-    for (const section of SECTIONS) {
+    SECTIONS.forEach((section, index) => {
       const fs = document.createElement("fieldset");
       const lg = document.createElement("legend");
       lg.textContent = t(section.title);
       fs.appendChild(lg);
       for (const f of section.fields) fs.appendChild(this.#control(f));
       card.appendChild(fs);
-    }
+      if (index === 0) card.appendChild(this.#themesSection());
+    });
 
     this.#openWithBtn = null;
     if (this.#openWithAvailable || this.#updatesSupported) {
@@ -411,6 +410,177 @@ export class SettingsPanel {
     card.appendChild(foot);
 
     this.#el.appendChild(card);
+  }
+
+  /** Dedicated Themes section: mode selector (System/Light/Dark) + paired Light & Dark theme grids. */
+  #themesSection(): HTMLElement {
+    const fs = document.createElement("fieldset");
+    const lg = document.createElement("legend");
+    lg.textContent = t("settings.section.themes");
+    fs.appendChild(lg);
+
+    const modeRow = document.createElement("label");
+    modeRow.className = "settings-row settings-row--select";
+    const modeLabel = document.createElement("span");
+    modeLabel.className = "settings-label";
+    modeLabel.textContent = t("settings.themeMode");
+    const sel = document.createElement("select");
+    sel.dataset.key = "theme";
+    for (const o of [
+      { value: "system", label: "settings.theme.system" as const },
+      { value: "light", label: "settings.theme.light" as const },
+      { value: "dark", label: "settings.theme.dark" as const },
+    ]) {
+      const opt = document.createElement("option");
+      opt.value = o.value;
+      opt.textContent = t(o.label);
+      sel.appendChild(opt);
+    }
+    sel.addEventListener("change", () => {
+      this.#emit("theme", sel.value);
+      this.#syncThemes(this.#get());
+    });
+    modeRow.append(modeLabel, sel);
+    fs.appendChild(modeRow);
+
+    fs.appendChild(
+      this.#themeGridRow(
+        "light_theme",
+        t("settings.themeLight"),
+        [
+          { id: "", name: t("settings.theme.default"), dark: false, swatches: DEFAULT_LIGHT_SWATCHES },
+          ...colourThemes.filter((th) => !th.dark),
+        ],
+        "light",
+      ),
+    );
+    fs.appendChild(
+      this.#themeGridRow(
+        "dark_theme",
+        t("settings.themeDark"),
+        [
+          { id: "", name: t("settings.theme.default"), dark: true, swatches: DEFAULT_DARK_SWATCHES },
+          ...colourThemes.filter((th) => th.dark),
+        ],
+        "dark",
+      ),
+    );
+
+    const foot = document.createElement("div");
+    foot.className = "settings-row settings-row--theme-foot";
+    const hint = document.createElement("span");
+    hint.className = "settings-label settings-hint-text";
+    hint.textContent = t("settings.theme.hint");
+    const reload = document.createElement("button");
+    reload.type = "button";
+    reload.className = "settings-action";
+    reload.textContent = t("settings.themes.reload");
+    reload.addEventListener("click", async () => {
+      reload.disabled = true;
+      try {
+        await this.onReloadThemes();
+      } finally {
+        reload.disabled = false;
+      }
+    });
+    foot.append(hint, reload);
+    fs.appendChild(foot);
+    return fs;
+  }
+
+  #themeGridRow(
+    key: "light_theme" | "dark_theme",
+    heading: string,
+    items: ThemeOption[],
+    fallbackMode: "light" | "dark",
+  ): HTMLElement {
+    const row = document.createElement("div");
+    row.className = "settings-row settings-row--themes";
+
+    const title = document.createElement("div");
+    title.className = "settings-theme-heading";
+    title.textContent = heading;
+
+    const grid = document.createElement("div");
+    grid.className = "theme-grid";
+    grid.setAttribute("role", "radiogroup");
+    grid.setAttribute("aria-label", heading);
+    grid.dataset.themeGroup = key;
+
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-chip";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+      btn.dataset.themeId = item.id;
+
+      const swatch = document.createElement("span");
+      swatch.className = "theme-swatch";
+      swatch.setAttribute("aria-hidden", "true");
+      swatch.style.background = item.swatches[0];
+      for (const dotColor of item.swatches.slice(1)) {
+        const dot = document.createElement("span");
+        dot.className = "theme-swatch-dot";
+        dot.style.background = dotColor;
+        swatch.appendChild(dot);
+      }
+
+      const name = document.createElement("span");
+      name.className = "theme-chip-name";
+      name.textContent = item.name;
+
+      btn.append(swatch, name);
+      btn.addEventListener("click", () => {
+        const mode = this.#get().theme;
+        const isBuiltInMode = mode === "system" || mode === "light" || mode === "dark";
+        if (!isBuiltInMode) this.#emit("theme", fallbackMode);
+        this.#emit(key, item.id);
+        this.#syncThemes(this.#get());
+      });
+      grid.appendChild(btn);
+    }
+
+    row.append(title, grid);
+    return row;
+  }
+
+  #syncThemes(s: PanelSettings): void {
+    const sel = this.#el.querySelector<HTMLSelectElement>('select[data-key="theme"]');
+    const mode = s.theme || "system";
+    const isBuiltInMode = mode === "system" || mode === "light" || mode === "dark";
+    if (sel) {
+      const legacyOpt = sel.querySelector<HTMLOptionElement>('option[data-legacy="true"]');
+      if (!isBuiltInMode) {
+        const match = colourThemes.find((th) => th.id === mode.toLowerCase());
+        const opt = legacyOpt ?? document.createElement("option");
+        opt.dataset.legacy = "true";
+        opt.value = mode;
+        opt.textContent = match?.name ?? mode;
+        if (!legacyOpt) sel.appendChild(opt);
+      } else {
+        legacyOpt?.remove();
+      }
+      sel.value = mode;
+    }
+
+    const activeLight = isBuiltInMode ? (s.light_theme ?? "").toLowerCase() : mode.toLowerCase();
+    const activeDark = isBuiltInMode ? (s.dark_theme ?? "").toLowerCase() : mode.toLowerCase();
+
+    for (const [group, active] of [
+      ["light_theme", activeLight],
+      ["dark_theme", activeDark],
+    ] as const) {
+      const chips = this.#el.querySelectorAll<HTMLButtonElement>(
+        `[data-theme-group="${group}"] .theme-chip`,
+      );
+      chips.forEach((chip) => {
+        const id = (chip.dataset.themeId ?? "").toLowerCase();
+        const selected = isBuiltInMode ? id === active : id !== "" && id === active;
+        chip.classList.toggle("active", selected);
+        chip.setAttribute("aria-checked", String(selected));
+      });
+    }
   }
 
   /** "Check for updates automatically" with a "Check now" button on the right. */
@@ -605,14 +775,6 @@ export class SettingsPanel {
           const opt = document.createElement("option");
           opt.value = l.code;
           opt.textContent = l.name;
-          sel.appendChild(opt);
-        }
-      }
-      if (f.key === "theme") {
-        for (const th of colourThemes) {
-          const opt = document.createElement("option");
-          opt.value = th.id;
-          opt.textContent = th.name;
           sel.appendChild(opt);
         }
       }

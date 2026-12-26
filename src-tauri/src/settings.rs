@@ -86,8 +86,12 @@ pub struct Settings {
     // --- hand-editable preferences ---
     /// UI language: "system" (OS locale) or the code of a file in the `lang` folder ("en", "de", …)
     pub language: String,
-    /// "system" | "light" | "dark", or the file name of a colour theme (bundled or in the `Themes` folder)
+    /// "system" | "light" | "dark", or (legacy) the file name of a colour theme directly.
     pub theme: String,
+    /// Colour theme used in light mode ("" = built-in Light, or a light theme id from `Themes`).
+    pub light_theme: String,
+    /// Colour theme used in dark mode ("" = built-in Dark, or a dark theme id from `Themes`).
+    pub dark_theme: String,
     /// "ltr" | "rtl" — base writing direction of the editor.
     pub direction: String,
     pub spellcheck: bool,
@@ -145,6 +149,8 @@ impl Default for Settings {
         Self {
             language: "system".to_string(),
             theme: "system".to_string(),
+            light_theme: String::new(),
+            dark_theme: String::new(),
             direction: "ltr".to_string(),
             spellcheck: true,
             quit_on_escape: false,
@@ -263,9 +269,13 @@ mod tests {
         let mut s = Settings::default();
         s.shortcuts.save = "Mod+Alt+S".to_string();
         s.quit_on_last_tab = true;
+        s.light_theme = "catppuccin-latte".to_string();
+        s.dark_theme = "catppuccin-mocha".to_string();
         let raw = toml::to_string_pretty(&s).unwrap();
         let back: Settings = toml::from_str(&raw).unwrap();
         assert!(back.quit_on_last_tab);
+        assert_eq!(back.light_theme, "catppuccin-latte");
+        assert_eq!(back.dark_theme, "catppuccin-mocha");
         assert_eq!(back.shortcuts.save, "Mod+Alt+S");
         assert_eq!(back.shortcuts.toggle_source, "Mod+Shift+C");
         assert_eq!(back.shortcuts.next_tab, "Mod+Tab");
@@ -289,6 +299,8 @@ find = \"Mod+G\"
 ").unwrap();
         assert_eq!(s.shortcuts.open, "Mod+O");
         assert!(!s.quit_on_last_tab);
+        assert!(s.light_theme.is_empty());
+        assert!(s.dark_theme.is_empty());
         assert_eq!(s.shortcuts.next_tab, "Mod+Tab");
         assert_eq!(s.shortcuts.prev_tab, "Mod+Shift+Tab");
     }

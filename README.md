@@ -132,10 +132,7 @@ Plus the rest of GFM: task lists, footnotes, strikethrough, autolinks.
 Light and dark themes that follow the OS by default, with a manual toggle. Editor
 font, font size, source‑view font, and accent colour are all configurable.
 
-Beyond that, colour themes can be picked in the settings: GitHub Light and GitHub Dark come with Mowl.
-A theme colours the window, the editor and the syntax of code blocks. You can add any standard VS Code
-colour theme (`.json`) by putting it into the `Themes` folder next to `settings.toml`, and remove the
-ones you do not need.
+Beyond that, colour themes can be picked separately for light and dark mode in the **Themes** section of the settings, so `system` mode and the toolbar button alternate between your chosen light and dark themes. Several light and dark presets (GitHub Light/Dark, Catppuccin Latte/Mocha, Solarized Light, One Light, Dracula, Nord) come with Mowl. A theme colours the window, the editor and the syntax of code blocks. You can add any standard VS Code colour theme (`.json`) by putting it into the `Themes` folder next to `settings.toml`, and remove the ones you do not need.
 
 ### 🧩 Raw HTML, rendered
 
@@ -282,7 +279,9 @@ and is reloaded live:
 
 ```toml
 language = "system"         # system (follow the OS) | a language code: en, de, es, fr, …
-theme = "system"            # system | light | dark | a theme file name, e.g. "github-dark"
+theme = "system"            # system | light | dark (or a legacy theme file name directly)
+light_theme = ""            # colour theme for light mode ("" = default, e.g. "catppuccin-latte")
+dark_theme = ""             # colour theme for dark mode ("" = default, e.g. "catppuccin-mocha")
 direction = "ltr"           # ltr | rtl
 spellcheck = true
 quit_on_escape = false      # press Esc to quit

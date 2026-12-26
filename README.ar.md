@@ -262,7 +262,9 @@
 
 ```toml
 language = "system"         # system (follow the OS) | a language code: en, de, es, fr, …
-theme = "system"            # system | light | dark | a theme file name, e.g. "github-dark"
+theme = "system"            # system | light | dark (or a legacy theme file name directly)
+light_theme = ""            # colour theme for light mode ("" = default, e.g. "catppuccin-latte")
+dark_theme = ""             # colour theme for dark mode ("" = default, e.g. "catppuccin-mocha")
 direction = "ltr"           # ltr | rtl  (default for new tabs; direction is per file)
 spellcheck = true
 quit_on_escape = false      # press Esc to quit

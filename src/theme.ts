@@ -5,7 +5,7 @@ import frameLight from "@milkdown/crepe/theme/frame.css?inline";
 import frameDark from "@milkdown/crepe/theme/frame-dark.css?inline";
 import { invoke } from "@tauri-apps/api/core";
 
-/** "system" | "light" | "dark", or the id (file name) of a colour theme. */
+/** "system" | "light" | "dark", or (legacy) the id (file name) of a colour theme directly. */
 export type ThemePref = string;
 
 export interface TokenRule {
@@ -22,8 +22,19 @@ export interface ColourTheme {
   tokens: TokenRule[];
 }
 
+/** Compact summary passed to the settings panel for the light/dark theme grids. */
+export interface ThemeOption {
+  id: string;
+  name: string;
+  dark: boolean;
+  /** [background, foreground, accent, keyword] preview colours. */
+  swatches: [string, string, string, string];
+}
+
 const mql = window.matchMedia("(prefers-color-scheme: dark)");
 let currentPref: ThemePref = "system";
+let currentLightTheme = "";
+let currentDarkTheme = "";
 let onResolvedChange: (mode: "light" | "dark") => void = () => {};
 let colourThemes: ColourTheme[] = [];
 
@@ -77,14 +88,42 @@ export async function loadColourThemes(): Promise<ColourTheme[]> {
   return colourThemes;
 }
 
-function colourThemeFor(pref: ThemePref): ColourTheme | undefined {
-  if (pref === "system" || pref === "light" || pref === "dark") return undefined;
-  return colourThemes.find((t) => t.id === pref.toLowerCase());
+function colourThemeFor(id: string): ColourTheme | undefined {
+  if (!id || id === "system" || id === "light" || id === "dark") return undefined;
+  return colourThemes.find((t) => t.id === id.toLowerCase());
 }
 
-/** Whether `pref` names a colour theme that is available (its code colours are active). */
-export function isColourTheme(pref: ThemePref): boolean {
-  return colourThemeFor(pref) !== undefined;
+function resolveBaseMode(pref: ThemePref): "light" | "dark" {
+  if (pref === "light" || pref === "dark") return pref;
+  if (pref === "system") return mql.matches ? "dark" : "light";
+  const ct = colourThemeFor(pref);
+  if (ct) return ct.dark ? "dark" : "light";
+  return mql.matches ? "dark" : "light";
+}
+
+/** Active colour theme for the current mode, respecting paired light/dark themes and legacy direct theme ids. */
+function activeColourTheme(pref: ThemePref, lightTheme = "", darkTheme = ""): ColourTheme | undefined {
+  if (pref !== "system" && pref !== "light" && pref !== "dark") {
+    return colourThemeFor(pref);
+  }
+  const mode = resolveBaseMode(pref);
+  const chosen = mode === "dark" ? darkTheme : lightTheme;
+  return chosen ? colourThemeFor(chosen) : undefined;
+}
+
+/** Whether the active theme resolves to a colour theme (its code colours are active). */
+export function isColourTheme(pref: ThemePref, lightTheme = "", darkTheme = ""): boolean {
+  return activeColourTheme(pref, lightTheme, darkTheme) !== undefined;
+}
+
+/** Build a lightweight option with 4 preview swatches for the settings panel. */
+export function themeOption(theme: ColourTheme): ThemeOption {
+  const c = theme.colors;
+  const bg = c["editor.background"] ?? (theme.dark ? "#1e1e1e" : "#ffffff");
+  const fg = c["editor.foreground"] ?? c["foreground"] ?? (theme.dark ? "#d4d4d4" : "#333333");
+  const accent = c["textLink.foreground"] ?? c["focusBorder"] ?? c["tab.activeBorderTop"] ?? "#4a7dff";
+  const keyword = tokenStyle(theme, "keyword").fg ?? tokenStyle(theme, "string").fg ?? accent;
+  return { id: theme.id, name: theme.name, dark: theme.dark, swatches: [bg, fg, accent, keyword] };
 }
 
 /** Foreground and font style of the most specific rule for `scope` ("keyword.control" falls back to "keyword"). */
@@ -166,17 +205,18 @@ function themeCss(theme: ColourTheme): string {
   ].join("\n");
 }
 
-export function resolveTheme(pref: ThemePref): "light" | "dark" {
-  const ct = colourThemeFor(pref);
+export function resolveTheme(pref: ThemePref, lightTheme = "", darkTheme = ""): "light" | "dark" {
+  const ct = activeColourTheme(pref, lightTheme, darkTheme);
   if (ct) return ct.dark ? "dark" : "light";
-  if (pref === "light" || pref === "dark") return pref;
-  return mql.matches ? "dark" : "light";
+  return resolveBaseMode(pref);
 }
 
-export function applyTheme(pref: ThemePref): "light" | "dark" {
+export function applyTheme(pref: ThemePref, lightTheme = "", darkTheme = ""): "light" | "dark" {
   currentPref = pref;
-  const ct = colourThemeFor(pref);
-  const mode = resolveTheme(pref);
+  currentLightTheme = lightTheme;
+  currentDarkTheme = darkTheme;
+  const ct = activeColourTheme(pref, lightTheme, darkTheme);
+  const mode = ct ? (ct.dark ? "dark" : "light") : resolveBaseMode(pref);
   document.documentElement.dataset.theme = mode;
   themeStyleEl("crepe-theme").textContent = mode === "dark" ? frameDark : frameLight;
   if (ct) document.documentElement.dataset.colourTheme = ct.id;
@@ -190,20 +230,20 @@ export function applyTheme(pref: ThemePref): "light" | "dark" {
   return mode;
 }
 
-/** The title bar button cycles System, Light, Dark; any colour theme goes back to System. */
+/** The title bar button cycles System, Light, Dark (using the paired light/dark colour themes); any legacy direct colour theme goes back to System. */
 export function nextTheme(pref: ThemePref): ThemePref {
   return pref === "system" ? "light" : pref === "light" ? "dark" : "system";
 }
 
-/** Which of the three button icons a preference shows: a colour theme shows its light / dark mode. */
+/** Which of the three button icons a preference shows: a legacy direct colour theme shows its light / dark mode. */
 export function themeIconKey(pref: ThemePref): "system" | "light" | "dark" {
   if (pref === "system" || pref === "light" || pref === "dark") return pref;
-  return colourThemeFor(pref) ? resolveTheme(pref) : "system";
+  return colourThemeFor(pref) ? resolveBaseMode(pref) : "system";
 }
 
 export function onSystemThemeChange(cb: (mode: "light" | "dark") => void) {
   onResolvedChange = cb;
   mql.addEventListener("change", () => {
-    if (currentPref === "system") applyTheme("system");
+    if (currentPref === "system") applyTheme(currentPref, currentLightTheme, currentDarkTheme);
   });
 }
