@@ -143,6 +143,7 @@ export class Editor {
         },
         [Crepe.Feature.CodeMirror]: {
           ...(this.colourCode ? { theme: colourThemeHighlighting() } : {}),
+          previewOnlyByDefault: true,
           // ```mermaid blocks get a diagram below the code (LaTeX is chained in front of this by Crepe)
           renderPreview: (language, content, applyPreview) => {
             if (!isMermaidLanguage(language)) return null;
