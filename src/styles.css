@@ -5,6 +5,9 @@
   --bar-fg: #59636e;
   --border: #d1d9e0;
   --hover: #eaeef2;
+  --selection-bg: color-mix(in srgb, var(--accent, #4a7dff) 32%, transparent);
+  --selection-bg-inactive: color-mix(in srgb, var(--accent, #4a7dff) 20%, transparent);
+  --selection-overlay-bg: var(--selection-bg);
   --editor-font-size: 16px;
   --source-font-size: 15px;
   color-scheme: light;
@@ -16,6 +19,9 @@
   --bar-fg: #9198a1;
   --border: #2f2f2f;
   --hover: #2a2a2a;
+  --selection-bg: color-mix(in srgb, var(--accent, #4a7dff) 44%, transparent);
+  --selection-bg-inactive: color-mix(in srgb, var(--accent, #4a7dff) 28%, transparent);
+  --selection-overlay-bg: var(--selection-bg);
   color-scheme: dark;
 }
 
@@ -196,6 +202,51 @@ body {
   --crepe-color-primary: var(--accent, #4a7dff);
 }
 
+/* High-contrast selection across text, block nodes, table cells and CodeMirror
+   (Crepe's default --crepe-color-selected is low-contrast grey, nearly invisible in dark mode). */
+#editor .milkdown .ProseMirror::selection,
+#editor .milkdown .ProseMirror *::selection,
+#source::selection {
+  background: var(--selection-bg);
+}
+#editor .milkdown .ProseMirror::-moz-selection,
+#editor .milkdown .ProseMirror *::-moz-selection,
+#source::-moz-selection {
+  background: var(--selection-bg);
+}
+#editor .milkdown .ProseMirror li.ProseMirror-selectednode,
+#editor .milkdown .ProseMirror .ProseMirror-selectednode:not(img):not(hr) {
+  background-color: var(--selection-bg);
+}
+#editor .milkdown .ProseMirror .ProseMirror-selectednode::selection,
+#editor .milkdown .ProseMirror .ProseMirror-selectednode *::selection,
+#editor .milkdown .ProseMirror[data-dragging="true"]::selection,
+#editor .milkdown .ProseMirror[data-dragging="true"] :not(input)::selection,
+#editor .milkdown .milkdown-table-block .selectedCell ::selection,
+#editor .milkdown .milkdown-image-block.selected :not(input)::selection,
+#editor .milkdown .milkdown-image-inline.selected :not(input)::selection {
+  background: transparent;
+}
+#editor .milkdown .ProseMirror .ProseMirror-selectednode::-moz-selection,
+#editor .milkdown .ProseMirror .ProseMirror-selectednode *::-moz-selection,
+#editor .milkdown .ProseMirror[data-dragging="true"]::-moz-selection,
+#editor .milkdown .ProseMirror[data-dragging="true"] :not(input)::-moz-selection,
+#editor .milkdown .milkdown-table-block .selectedCell ::-moz-selection,
+#editor .milkdown .milkdown-image-block.selected :not(input)::-moz-selection,
+#editor .milkdown .milkdown-image-inline.selected :not(input)::-moz-selection {
+  background: transparent;
+}
+#editor .milkdown .milkdown-table-block .selectedCell::after {
+  background-color: var(--selection-overlay-bg);
+  opacity: 1;
+}
+#editor .cm-editor .cm-selectionBackground {
+  background: var(--selection-bg-inactive);
+}
+#editor .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: var(--selection-bg);
+}
+
 /* Code stays left-to-right even when the document is RTL. */
 [dir="rtl"] .milkdown-code-block,
 [dir="rtl"] .cm-editor,
@@ -249,7 +300,8 @@ body {
   padding-right: calc(max(28px, 50% - 400px) + var(--sb-w, 0px));
 }
 #source.hl { color: transparent; caret-color: var(--fg); }
-#source.hl::selection { background: color-mix(in srgb, var(--accent, #4a7dff) 35%, transparent); }
+#source.hl::selection { background: var(--selection-overlay-bg); }
+#source.hl::-moz-selection { background: var(--selection-overlay-bg); }
 
 #source-hl {
   --sh-heading: #0550ae; --sh-marker: #cf222e; --sh-code: #0a3069; --sh-strong: #953800;

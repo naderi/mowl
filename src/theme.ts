@@ -130,6 +130,16 @@ function themeCss(theme: ColourTheme): string {
     root.push(`--tok-${name}-italic:${style?.includes("italic") ? "italic" : "normal"}`);
     root.push(`--tok-${name}-bold:${style?.includes("bold") ? "bold" : "normal"}`);
   }
+  const sel = c["editor.selectionBackground"];
+  if (sel) {
+    const selInactive = c["editor.inactiveSelectionBackground"];
+    const hasAlpha =
+      /^#(?:[0-9a-f]{4}|[0-9a-f]{8})$/i.test(sel.trim()) ||
+      /\b(?:rgba|hsla|color-mix)\s*\(/i.test(sel);
+    root.push(`--selection-bg:${sel}`);
+    root.push(`--selection-bg-inactive:${selInactive ?? `color-mix(in srgb, ${sel} 65%, transparent)`}`);
+    root.push(`--selection-overlay-bg:${hasAlpha ? sel : `color-mix(in srgb, ${sel} 45%, transparent)`}`);
+  }
   const crepe = [
     `--crepe-color-background:${bg}`,
     `--crepe-color-on-background:${fg}`,
@@ -149,17 +159,12 @@ function themeCss(theme: ColourTheme): string {
     `--crepe-color-selected:${mix(14)}`,
     `--crepe-color-inline-area:${mix(10)}`,
   ];
-  const sel = c["editor.selectionBackground"];
   return [
     `:root[data-theme][data-colour-theme]{${root.join(";")};color-scheme:${theme.dark ? "dark" : "light"}}`,
     `#editor .milkdown{${crepe.join(";")}}`,
-    sel ? `#editor ::selection,#source::selection{background:${sel}}` : "",
-    // CodeMirror's built-in light colours for the current line and selection would clash on dark themes
+    // CodeMirror's built-in light colours for the current line would clash on dark themes
     `#editor .cm-activeLine{background:${mix(6)}}`,
     `#editor .cm-activeLineGutter{background:${mix(6)};color:${fg}}`,
-    sel
-      ? `#editor .cm-editor .cm-selectionBackground,#editor .cm-editor.cm-focused>.cm-scroller>.cm-selectionLayer .cm-selectionBackground{background:${sel}}`
-      : "",
     c["editorCursor.foreground"]
       ? `#editor .ProseMirror{caret-color:${c["editorCursor.foreground"]}}#editor .cm-cursor{border-left-color:${c["editorCursor.foreground"]}}`
       : "",
