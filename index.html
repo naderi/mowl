@@ -9,6 +9,13 @@
   </head>
   <body>
     <div id="app">
+      <nav id="menubar" role="menubar" hidden>
+        <button type="button" role="menuitem" aria-haspopup="menu" data-menu="file" data-i18n="menubar.file">File</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" data-menu="edit" data-i18n="menubar.edit">Edit</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" data-menu="view" data-i18n="menubar.view">View</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" data-menu="settings" data-i18n="menubar.settings">Settings</button>
+      </nav>
+      <div id="menubar-dropdown" role="menu" hidden></div>
       <header id="titlebar" data-tauri-drag-region>
         <button id="btn-about" data-i18n-title="toolbar.about.title" data-i18n-aria="toolbar.about.title" title="About Mowl" aria-label="About Mowl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V7l4.5 6L12 7v10"/><path d="M17 8v8"/><path d="M13.5 12.5 17 16l3.5-3.5"/></svg>

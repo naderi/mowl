@@ -70,6 +70,7 @@ interface Settings {
   open_last_session: boolean;
   /** Keep the tab bar visible even when only one file is open. */
   always_show_tabbar: boolean;
+  show_menubar: boolean;
   /** Page numbers at the bottom of printed / PDF pages. */
   print_page_numbers: boolean;
   editor_font: string;
@@ -205,6 +206,8 @@ function applyAppearance(): void {
   setOrClear("--editor-font", settings.editor_font);
   setOrClear("--source-font", settings.source_font);
   setOrClear("--accent", settings.accent);
+  const mb = document.getElementById("menubar");
+  if (mb) mb.hidden = !settings.show_menubar;
   applyColumn();
 }
 
@@ -468,6 +471,9 @@ settingsPanel.onChange = (key: SettingKey, value) => {
       break;
     case "always_show_tabbar":
       tabBar.setAlwaysShow(settings.always_show_tabbar);
+      break;
+    case "show_menubar":
+      applyAppearance();
       break;
     case "list_marker":
       if (isListMarker(settings.list_marker)) {
@@ -1050,13 +1056,135 @@ function wirePopupMenus(): void {
     else if (act === "pdf") void exportPdf();
   });
   document.addEventListener("pointerdown", (e) => {
-    if (!popupMenuOpen()) return;
-    const t = e.target as HTMLElement;
-    if (!popupMenus.some((m) => m.contains(t)) && !t.closest("#btn-open, #btn-export")) {
-      closePopupMenus();
+    if (popupMenuOpen()) {
+      const target = e.target as HTMLElement;
+      if (!popupMenus.some((m) => m.contains(target)) && !target.closest("#btn-open, #btn-export")) {
+        closePopupMenus();
+      }
+    }
+    if (activeMenubarKey) {
+      const target = e.target as HTMLElement;
+      if (!menubarEl.contains(target) && !menubarDropEl.contains(target)) {
+        closeMenubar();
+      }
     }
   });
-  window.addEventListener("resize", closePopupMenus);
+  window.addEventListener("resize", () => {
+    closePopupMenus();
+    closeMenubar();
+  });
+  wireMenubar();
+}
+
+// --- optional classic menu bar ------------------------------------------
+
+const menubarEl = document.getElementById("menubar") as HTMLElement;
+const menubarDropEl = document.getElementById("menubar-dropdown") as HTMLElement;
+let activeMenubarKey: string | null = null;
+
+type MenubarItem =
+  | { sep: true }
+  | { label: () => string; run: () => void };
+
+function menubarItems(key: string): MenubarItem[] {
+  if (key === "file") {
+    return [
+      { label: () => t("menu.new"), run: () => newTab() },
+      { label: () => t("menu.open"), run: () => void openDialog() },
+      { sep: true },
+      { label: () => t("toolbar.save.aria"), run: () => void saveDoc() },
+      { label: () => t("settings.shortcut.saveAs"), run: () => void saveAs() },
+      { sep: true },
+      { label: () => t("menu.exportHtml"), run: () => void exportHtml() },
+      { label: () => t("menu.exportPdf"), run: () => void exportPdf() },
+      { sep: true },
+      { label: () => t("settings.shortcut.closeTab"), run: () => void closeActiveTab() },
+      { label: () => t("menubar.quit"), run: () => void quitApp() },
+    ];
+  }
+  if (key === "edit") {
+    return [
+      { label: () => t("settings.shortcut.find"), run: () => openFind(false) },
+      { label: () => t("settings.shortcut.replace"), run: () => openFind(true) },
+      { sep: true },
+      { label: () => t("settings.shortcut.emoji"), run: () => emojiPicker.open(sourceMode ? null : editor.caretRect()) },
+    ];
+  }
+  if (key === "view") {
+    return [
+      { label: () => t("toolbar.source.aria"), run: () => toggleSource() },
+      { label: () => t("toolbar.width.title"), run: () => toggleColumn() },
+      { sep: true },
+      { label: () => t("toolbar.ltr.title"), run: () => setDirection("ltr") },
+      { label: () => t("toolbar.rtl.title"), run: () => setDirection("rtl") },
+      { sep: true },
+      {
+        label: () => t("toolbar.theme.aria"),
+        run: () => {
+          settings.theme = nextTheme(settings.theme);
+          applyThemeSetting();
+          updateThemeButton();
+          settingsPanel.refresh();
+          persistSoon();
+        },
+      },
+    ];
+  }
+  return [
+    { label: () => t("toolbar.settings.aria"), run: () => (settingsPanel.isOpen ? settingsPanel.close() : settingsPanel.open()) },
+    { label: () => t("toolbar.about.title"), run: () => openAbout() },
+  ];
+}
+
+function closeMenubar(): void {
+  activeMenubarKey = null;
+  menubarDropEl.hidden = true;
+  menubarEl.querySelectorAll("button.open").forEach((b) => b.classList.remove("open"));
+}
+
+function openMenubar(key: string, btn: HTMLElement): void {
+  closePopupMenus();
+  activeMenubarKey = key;
+  menubarEl.querySelectorAll("button.open").forEach((b) => b.classList.remove("open"));
+  btn.classList.add("open");
+  const frag = document.createDocumentFragment();
+  for (const item of menubarItems(key)) {
+    if ("sep" in item) {
+      const div = document.createElement("div");
+      div.className = "mb-sep";
+      frag.appendChild(div);
+    } else {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.textContent = item.label();
+      b.addEventListener("click", () => {
+        closeMenubar();
+        item.run();
+      });
+      frag.appendChild(b);
+    }
+  }
+  menubarDropEl.replaceChildren(frag);
+  const r = btn.getBoundingClientRect();
+  menubarDropEl.hidden = false;
+  const left = Math.min(r.left, window.innerWidth - menubarDropEl.offsetWidth - 8);
+  menubarDropEl.style.left = `${Math.max(4, Math.round(left))}px`;
+  menubarDropEl.style.top = `${Math.round(r.bottom + 2)}px`;
+}
+
+function wireMenubar(): void {
+  menubarEl.querySelectorAll<HTMLButtonElement>("button[data-menu]").forEach((btn) => {
+    const key = btn.dataset.menu!;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (activeMenubarKey === key) closeMenubar();
+      else openMenubar(key, btn);
+    });
+    btn.addEventListener("mouseenter", () => {
+      if (activeMenubarKey && activeMenubarKey !== key) openMenubar(key, btn);
+    });
+  });
 }
 
 // --- wiring --------------------------------------------------------------
@@ -1103,6 +1231,11 @@ function wireShortcuts(): void {
         if (popupMenuOpen()) {
           e.preventDefault();
           closePopupMenus();
+          return;
+        }
+        if (activeMenubarKey) {
+          e.preventDefault();
+          closeMenubar();
           return;
         }
         if (!aboutEl.hidden) {
@@ -1469,6 +1602,7 @@ async function bootstrap(): Promise<void> {
     }
     settings.open_last_session = ext.open_last_session;
     settings.always_show_tabbar = ext.always_show_tabbar;
+    settings.show_menubar = ext.show_menubar ?? false;
     settings.print_page_numbers = ext.print_page_numbers;
     tabBar.setAlwaysShow(ext.always_show_tabbar);
     settings.editor_font = ext.editor_font;

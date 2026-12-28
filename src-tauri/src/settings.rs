@@ -107,6 +107,8 @@ pub struct Settings {
     pub open_last_session: bool,
     /// Keep the tab bar visible even when only one file is open.
     pub always_show_tabbar: bool,
+    /// Show a classic menu bar (File, Edit, View, Settings) above the toolbar.
+    pub show_menubar: bool,
     /// Print the page number ("1 / 5") at the bottom of every printed / PDF page.
     pub print_page_numbers: bool,
     /// WYSIWYG editor font family ("" = built-in default).
@@ -155,6 +157,7 @@ impl Default for Settings {
             diagram_engine: "pele".to_string(),
             open_last_session: true,
             always_show_tabbar: false,
+            show_menubar: false,
             print_page_numbers: true,
             editor_font: String::new(),
             editor_font_size: 16,
