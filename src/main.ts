@@ -78,8 +78,10 @@ interface Settings {
   source_font_size: number;
   /** Reading column in the formatted view (instead of the full window width). */
   narrow_column: boolean;
-  /** Width of the reading column in em (20-200; the slider covers 20-120). */
+  /** Width of the reading column in em (30-200; the slider covers 30-120). */
   narrow_width: number;
+  /** Show the reading-column width slider in the toolbar. */
+  show_width_slider: boolean;
   accent: string;
   /** Check GitHub for a newer release at startup (at most once a day). */
   auto_check_updates: boolean;
@@ -208,7 +210,7 @@ function applyAppearance(): void {
   applyColumn();
 }
 
-const COL_MIN = 20;
+const COL_MIN = 30;
 const COL_MAX = 200;
 const COL_SLIDER_MAX = 120;
 
@@ -225,8 +227,11 @@ function applyColumn(): void {
     slider.style.setProperty("--fill", `${((Math.min(em, COL_SLIDER_MAX) - COL_MIN) * 100) / (COL_SLIDER_MAX - COL_MIN)}%`);
   }
   document.getElementById("btn-width")?.classList.toggle("active", !on);
+  const hide = sourceMode || settings.show_width_slider === false;
   const group = document.getElementById("width-group");
-  if (group) group.hidden = sourceMode;
+  if (group) group.hidden = hide;
+  const sep = document.getElementById("width-sep");
+  if (sep) sep.hidden = hide;
 }
 
 function setColumnWidth(em: number, save: boolean): void {
@@ -493,6 +498,7 @@ settingsPanel.onChange = (key: SettingKey, value) => {
     case "source_font":
     case "source_font_size":
     case "accent":
+    case "show_width_slider":
       applyAppearance();
       break;
     // direction / quit_on_escape / quit_on_last_tab / open_last_session: no immediate effect
@@ -1477,6 +1483,7 @@ async function bootstrap(): Promise<void> {
     settings.source_font_size = ext.source_font_size;
     settings.narrow_column = ext.narrow_column;
     settings.narrow_width = ext.narrow_width;
+    settings.show_width_slider = ext.show_width_slider ?? true;
     settings.accent = ext.accent;
     settings.auto_check_updates = ext.auto_check_updates;
     settings.shortcuts = withDefaultShortcuts(ext.shortcuts);

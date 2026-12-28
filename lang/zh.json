@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "打印页码",
   "settings.openLastSession": "启动时重新打开上次会话的标签页",
   "settings.showPath": "在标题栏显示完整文件路径",
+  "settings.showWidthSlider": "在工具栏中显示阅读列宽滑块",
   "settings.sourceHighlight": "源码视图中的语法高亮",
   "settings.diagramEngine": "图表引擎（Mermaid 块）",
   "settings.diagramEngine.hint": "Pele 小巧快速，使用主题颜色绘制；如果它无法绘制某个图表，则由 Mermaid 接手。",

@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "Друкувати номери сторінок",
   "settings.openLastSession": "Під час запуску відкривати вкладки попереднього сеансу",
   "settings.showPath": "Показувати повний шлях до файлу в заголовку вікна",
+  "settings.showWidthSlider": "Показувати повзунок ширини читання на панелі",
   "settings.sourceHighlight": "Підсвічування синтаксису у вигляді вихідного коду",
   "settings.diagramEngine": "Рушій діаграм (блоки Mermaid)",
   "settings.diagramEngine.hint": "Pele невеликий і швидкий, малює в кольорах теми; якщо він не може намалювати діаграму, його замінює Mermaid.",

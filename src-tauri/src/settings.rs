@@ -118,8 +118,10 @@ pub struct Settings {
     pub source_font_size: u16,
     /// Preview: limit the text to a reading column (like MowlView / eReader) instead of the full window width.
     pub narrow_column: bool,
-    /// Width of that reading column in em (20-200; the toolbar slider covers 20-120).
+    /// Width of that reading column in em (30-200; the toolbar slider covers 30-120).
     pub narrow_width: u16,
+    /// Show the reading-column width slider in the toolbar.
+    pub show_width_slider: bool,
     /// Accent colour ("" = default), e.g. "#0969da".
     pub accent: String,
     /// Check GitHub for a newer release at startup (at most once a day).
@@ -162,6 +164,7 @@ impl Default for Settings {
             source_font_size: 15,
             narrow_column: false,
             narrow_width: 38,
+            show_width_slider: true,
             accent: String::new(),
             auto_check_updates: true,
             open_files: Vec::new(),

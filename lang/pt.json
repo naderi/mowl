@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "Imprimir números de página",
   "settings.openLastSession": "Reabrir as abas da sessão anterior ao iniciar",
   "settings.showPath": "Mostrar o caminho completo do arquivo na barra de título",
+  "settings.showWidthSlider": "Mostrar controle de largura de leitura na barra",
   "settings.sourceHighlight": "Realce de sintaxe na vista de código-fonte",
   "settings.diagramEngine": "Mecanismo de diagramas (blocos Mermaid)",
   "settings.diagramEngine.hint": "O Pele é pequeno e rápido e desenha com as cores do tema; se não conseguir desenhar um diagrama, o Mermaid assume.",

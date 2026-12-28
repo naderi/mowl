@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "Print page numbers",
   "settings.openLastSession": "Reopen the previous session's tabs on startup",
   "settings.showPath": "Show the full file path in the title bar",
+  "settings.showWidthSlider": "Show reading-column width slider in toolbar",
   "settings.sourceHighlight": "Syntax highlighting in the source view",
   "settings.diagramEngine": "Diagram engine (Mermaid blocks)",
   "settings.diagramEngine.hint": "Pele is small and fast and draws in the theme colours; if it cannot draw a diagram, Mermaid takes over.",

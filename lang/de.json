@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "Seitenzahlen drucken",
   "settings.openLastSession": "Tabs der letzten Sitzung beim Start wieder öffnen",
   "settings.showPath": "Vollständigen Dateipfad in der Titelleiste zeigen",
+  "settings.showWidthSlider": "Breitenregler für die Lesespalte in der Symbolleiste anzeigen",
   "settings.sourceHighlight": "Syntax-Highlighting in der Quellcode-Ansicht",
   "settings.diagramEngine": "Diagramm-Engine (Mermaid-Blöcke)",
   "settings.diagramEngine.hint": "Pele ist klein und schnell und zeichnet in den Farben des Themes; kann es ein Diagramm nicht zeichnen, springt Mermaid ein.",

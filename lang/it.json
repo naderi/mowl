@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "Stampa i numeri di pagina",
   "settings.openLastSession": "Riapri all’avvio le schede della sessione precedente",
   "settings.showPath": "Mostra il percorso completo del file nella barra del titolo",
+  "settings.showWidthSlider": "Mostra il cursore della larghezza di lettura nella barra",
   "settings.sourceHighlight": "Evidenziazione della sintassi nella vista sorgente",
   "settings.diagramEngine": "Motore dei diagrammi (blocchi Mermaid)",
   "settings.diagramEngine.hint": "Pele è piccolo e veloce e disegna con i colori del tema; se non riesce a disegnare un diagramma, subentra Mermaid.",

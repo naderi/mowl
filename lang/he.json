@@ -126,6 +126,7 @@
   "settings.printPageNumbers": "הדפסת מספרי עמודים",
   "settings.openLastSession": "פתיחה מחדש של לשוניות ההפעלה הקודמת בעת ההפעלה",
   "settings.showPath": "הצגת נתיב הקובץ המלא בשורת הכותרת",
+  "settings.showWidthSlider": "הצג מחוון רוחב עמודת קריאה בסרגל הכלים",
   "settings.sourceHighlight": "הדגשת תחביר בתצוגת המקור",
   "settings.diagramEngine": "מנוע תרשימים (בלוקי Mermaid)",
   "settings.diagramEngine.hint": "Pele קטן ומהיר ומצייר בצבעי ערכת הנושא; אם הוא לא מצליח לצייר תרשים, Mermaid משתלט.",
