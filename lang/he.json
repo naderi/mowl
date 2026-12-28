@@ -127,6 +127,7 @@
   "settings.openLastSession": "פתיחה מחדש של לשוניות ההפעלה הקודמת בעת ההפעלה",
   "settings.showPath": "הצגת נתיב הקובץ המלא בשורת הכותרת",
   "settings.sourceHighlight": "הדגשת תחביר בתצוגת המקור",
+  "settings.showActiveSyntax": "הצג רמזי תחביר Markdown בכותרת או בעיצוב הפעיל",
   "settings.diagramEngine": "מנוע תרשימים (בלוקי Mermaid)",
   "settings.diagramEngine.hint": "Pele קטן ומהיר ומצייר בצבעי ערכת הנושא; אם הוא לא מצליח לצייר תרשים, Mermaid משתלט.",
   "settings.diagramEngine.pele": "Pele (מומלץ)",

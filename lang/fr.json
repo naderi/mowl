@@ -127,6 +127,7 @@
   "settings.openLastSession": "Rouvrir les onglets de la session précédente au démarrage",
   "settings.showPath": "Afficher le chemin complet du fichier dans la barre de titre",
   "settings.sourceHighlight": "Coloration syntaxique dans la vue source",
+  "settings.showActiveSyntax": "Afficher les repères Markdown sur le titre ou le format actif",
   "settings.diagramEngine": "Moteur de diagrammes (blocs Mermaid)",
   "settings.diagramEngine.hint": "Pele est petit et rapide et dessine dans les couleurs du thème ; s’il ne peut pas dessiner un diagramme, Mermaid prend le relais.",
   "settings.diagramEngine.pele": "Pele (recommandé)",

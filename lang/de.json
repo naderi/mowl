@@ -127,6 +127,7 @@
   "settings.openLastSession": "Tabs der letzten Sitzung beim Start wieder öffnen",
   "settings.showPath": "Vollständigen Dateipfad in der Titelleiste zeigen",
   "settings.sourceHighlight": "Syntax-Highlighting in der Quellcode-Ansicht",
+  "settings.showActiveSyntax": "Markdown-Syntaxhinweise bei aktiver Überschrift oder Formatierung anzeigen",
   "settings.diagramEngine": "Diagramm-Engine (Mermaid-Blöcke)",
   "settings.diagramEngine.hint": "Pele ist klein und schnell und zeichnet in den Farben des Themes; kann es ein Diagramm nicht zeichnen, springt Mermaid ein.",
   "settings.diagramEngine.pele": "Pele (empfohlen)",

@@ -127,6 +127,7 @@
   "settings.openLastSession": "Reabrir as abas da sessão anterior ao iniciar",
   "settings.showPath": "Mostrar o caminho completo do arquivo na barra de título",
   "settings.sourceHighlight": "Realce de sintaxe na vista de código-fonte",
+  "settings.showActiveSyntax": "Mostrar marcadores Markdown no título ou formato ativo",
   "settings.diagramEngine": "Mecanismo de diagramas (blocos Mermaid)",
   "settings.diagramEngine.hint": "O Pele é pequeno e rápido e desenha com as cores do tema; se não conseguir desenhar um diagrama, o Mermaid assume.",
   "settings.diagramEngine.pele": "Pele (recomendado)",

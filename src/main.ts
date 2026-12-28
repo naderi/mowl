@@ -64,6 +64,7 @@ interface Settings {
   /** Show the full file path (not just the name) in the editor header. */
   show_path: boolean;
   source_highlight: boolean;
+  show_active_syntax: boolean;
   /** Engine for ```mermaid blocks: "pele" (falls back to Mermaid on failure) | "mermaid". */
   diagram_engine: DiagramEngine;
   /** Reopen the previous session's tabs on startup. */
@@ -205,6 +206,7 @@ function applyAppearance(): void {
   setOrClear("--editor-font", settings.editor_font);
   setOrClear("--source-font", settings.source_font);
   setOrClear("--accent", settings.accent);
+  document.getElementById("app")?.classList.toggle("active-syntax", !!settings.show_active_syntax);
   applyColumn();
 }
 
@@ -493,6 +495,7 @@ settingsPanel.onChange = (key: SettingKey, value) => {
     case "source_font":
     case "source_font_size":
     case "accent":
+    case "show_active_syntax":
       applyAppearance();
       break;
     // direction / quit_on_escape / quit_on_last_tab / open_last_session: no immediate effect
@@ -1462,6 +1465,7 @@ async function bootstrap(): Promise<void> {
     settings.quit_on_last_tab = ext.quit_on_last_tab;
     settings.show_path = ext.show_path;
     settings.source_highlight = ext.source_highlight;
+    settings.show_active_syntax = ext.show_active_syntax ?? false;
     sourceHl.setEnabled(settings.source_highlight);
     if (ext.diagram_engine !== settings.diagram_engine) {
       settings.diagram_engine = ext.diagram_engine;

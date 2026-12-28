@@ -18,6 +18,7 @@ import "@milkdown/crepe/theme/common/style.css";
 import type { EditorView } from "@milkdown/kit/prose/view";
 
 import { linkFromClipboard } from "./link-clipboard";
+import { activeSyntaxPlugin } from "./active-syntax";
 import {
   installBlockMenu,
   runBlockAction,
@@ -159,6 +160,7 @@ export class Editor {
       .use(highlightMark)
       .use(linkFromClipboard)
       .use(findPlugin)
+      .use(activeSyntaxPlugin)
       .use(rawHtmlPresentationPlugin)
       .use(imageToolbarPlugin)
       .use(emojiInputRule)
