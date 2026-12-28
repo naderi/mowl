@@ -32,6 +32,7 @@ source_highlight = true     # colour Markdown syntax in the source view
 diagram_engine = "pele"       # "pele" (small and fast, falls back to Mermaid for what it cannot draw) | "mermaid"
 open_last_session = true    # reopen the previous session's tabs on startup
 always_show_tabbar = false  # keep the tab bar visible even with only one file open
+compact_ui = false          # use a more compact toolbar, tab bar and top document margin
 print_page_numbers = true   # page number at the bottom of printed / PDF pages
 
 editor_font = ""            # WYSIWYG font family ("" = built-in default)

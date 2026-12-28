@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Já está em uso",
   "settings.shortcut.invalid": "Requer Ctrl/Cmd ou Alt; teclas reservadas não são permitidas",
   "settings.accent": "Cor de destaque",
+  "settings.compactUi": "Barra superior, abas e margem superior compactas",
   "settings.accent.clear": "Redefinir",
   "shortcut.ctrl": "Ctrl"
 }

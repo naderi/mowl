@@ -30,6 +30,23 @@ body {
 
 #app { display: flex; flex-direction: column; height: 100vh; }
 
+/* Compact vertical chrome (opt-in via settings.compact_ui). */
+#app.compact #titlebar { height: 30px; gap: 8px; padding: 0 6px 0 10px; }
+#app.compact #btn-about { width: 24px; height: 24px; }
+#app.compact #btn-about svg { width: 15px; height: 15px; }
+#app.compact #actions button { width: 24px; height: 24px; }
+#app.compact #actions button svg { width: 15px; height: 15px; }
+#app.compact #width-group button { width: 22px; height: 22px; }
+#app.compact #width-group button svg { width: 14px; height: 14px; }
+#app.compact #actions .sep { height: 14px; margin: 0 3px; }
+#app.compact #tabs { padding: 2px 6px 0; }
+#app.compact #tabs .tab { padding-block: 2px; padding-inline: 8px 5px; font-size: 11.5px; gap: 4px; }
+#app.compact #tabs .tab-close { width: 14px; height: 14px; font-size: 12px; }
+#app.compact #editor .milkdown .ProseMirror { padding-top: 14px !important; }
+#app.compact #editor .milkdown .ProseMirror > :first-child { margin-top: 0; }
+#app.compact #source,
+#app.compact #source-hl { padding-top: 14px; }
+
 #titlebar {
   flex: none;
   height: 40px;

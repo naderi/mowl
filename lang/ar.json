@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "مستخدم بالفعل",
   "settings.shortcut.invalid": "يتطلب Ctrl/Cmd أو Alt؛ المفاتيح المحجوزة غير مسموحة",
   "settings.accent": "لون التمييز",
+  "settings.compactUi": "شريط أدوات وتبويبات وهامش علوي مضغوط",
   "settings.accent.clear": "إعادة ضبط",
   "shortcut.ctrl": "Ctrl"
 }

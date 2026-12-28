@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Уже використовується",
   "settings.shortcut.invalid": "Потрібен Ctrl/Cmd або Alt; зарезервовані клавіші недоступні",
   "settings.accent": "Акцентний колір",
+  "settings.compactUi": "Компактна панель, вкладки та верхній відступ",
   "settings.accent.clear": "Скинути",
   "shortcut.ctrl": "Ctrl"
 }

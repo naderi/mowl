@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "पहले से उपयोग में है",
   "settings.shortcut.invalid": "Ctrl/Cmd या Alt आवश्यक है; आरक्षित कुंजियाँ मान्य नहीं हैं",
   "settings.accent": "उभार रंग",
+  "settings.compactUi": "कॉम्पैक्ट टूलबार, टैब और ऊपरी मार्जिन",
   "settings.accent.clear": "रीसेट करें",
   "shortcut.ctrl": "Ctrl"
 }

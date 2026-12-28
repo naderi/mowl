@@ -70,6 +70,7 @@ interface Settings {
   open_last_session: boolean;
   /** Keep the tab bar visible even when only one file is open. */
   always_show_tabbar: boolean;
+  compact_ui: boolean;
   /** Page numbers at the bottom of printed / PDF pages. */
   print_page_numbers: boolean;
   editor_font: string;
@@ -205,6 +206,7 @@ function applyAppearance(): void {
   setOrClear("--editor-font", settings.editor_font);
   setOrClear("--source-font", settings.source_font);
   setOrClear("--accent", settings.accent);
+  document.getElementById("app")?.classList.toggle("compact", !!settings.compact_ui);
   applyColumn();
 }
 
@@ -493,6 +495,7 @@ settingsPanel.onChange = (key: SettingKey, value) => {
     case "source_font":
     case "source_font_size":
     case "accent":
+    case "compact_ui":
       applyAppearance();
       break;
     // direction / quit_on_escape / quit_on_last_tab / open_last_session: no immediate effect
@@ -1478,6 +1481,7 @@ async function bootstrap(): Promise<void> {
     settings.narrow_column = ext.narrow_column;
     settings.narrow_width = ext.narrow_width;
     settings.accent = ext.accent;
+    settings.compact_ui = ext.compact_ui ?? false;
     settings.auto_check_updates = ext.auto_check_updates;
     settings.shortcuts = withDefaultShortcuts(ext.shortcuts);
     updateShortcutTitles();

@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Bereits vergeben",
   "settings.shortcut.invalid": "Braucht Strg/Cmd oder Alt; reservierte Tasten sind gesperrt",
   "settings.accent": "Akzentfarbe",
+  "settings.compactUi": "Kompakte Symbolleiste, Tabs und oberer Rand",
   "settings.accent.clear": "Zurücksetzen",
   "shortcut.ctrl": "Strg"
 }

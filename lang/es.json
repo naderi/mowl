@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Ya está en uso",
   "settings.shortcut.invalid": "Requiere Ctrl/Cmd o Alt; las teclas reservadas no están permitidas",
   "settings.accent": "Color de acento",
+  "settings.compactUi": "Barra superior, pestañas y margen superior compactos",
   "settings.accent.clear": "Restablecer",
   "shortcut.ctrl": "Ctrl"
 }

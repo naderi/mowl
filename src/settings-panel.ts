@@ -22,6 +22,7 @@ export interface PanelSettings {
   quit_on_escape: boolean;
   quit_on_last_tab: boolean;
   always_show_tabbar: boolean;
+  compact_ui: boolean;
   print_page_numbers: boolean;
   open_last_session: boolean;
   show_path: boolean;
@@ -97,6 +98,7 @@ const SECTIONS: Section[] = [
         ],
       },
       { key: "accent", kind: "color", label: "settings.accent" },
+      { key: "compact_ui", kind: "checkbox", label: "settings.compactUi" },
     ],
   },
   {

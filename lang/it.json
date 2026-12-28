@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Già in uso",
   "settings.shortcut.invalid": "Richiede Ctrl/Cmd o Alt; i tasti riservati non sono ammessi",
   "settings.accent": "Colore di risalto",
+  "settings.compactUi": "Barra degli strumenti, schede e margine superiore compatti",
   "settings.accent.clear": "Ripristina",
   "shortcut.ctrl": "Ctrl"
 }

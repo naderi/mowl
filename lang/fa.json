@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "قبلاً استفاده شده",
   "settings.shortcut.invalid": "به Ctrl/Cmd یا Alt نیاز دارد؛ کلیدهای رزروشده مجاز نیستند",
   "settings.accent": "رنگ تأکید",
+  "settings.compactUi": "نوار ابزار، زبانه‌ها و حاشیه بالایی فشرده",
   "settings.accent.clear": "بازنشانی",
   "shortcut.ctrl": "Ctrl"
 }

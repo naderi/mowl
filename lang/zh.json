@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "已被占用",
   "settings.shortcut.invalid": "需要 Ctrl/Cmd 或 Alt；保留按键不可使用",
   "settings.accent": "强调色",
+  "settings.compactUi": "紧凑的工具栏、标签栏和顶部边距",
   "settings.accent.clear": "重置",
   "shortcut.ctrl": "Ctrl"
 }

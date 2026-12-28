@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "כבר בשימוש",
   "settings.shortcut.invalid": "נדרש Ctrl/Cmd או Alt; מקשים שמורים אסורים",
   "settings.accent": "צבע הדגשה",
+  "settings.compactUi": "סרגל כלים, לשוניות ושוליים עליונים צפופים",
   "settings.accent.clear": "איפוס",
   "shortcut.ctrl": "Ctrl"
 }

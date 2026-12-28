@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Already in use",
   "settings.shortcut.invalid": "Needs Ctrl/Cmd or Alt; reserved keys are off-limits",
   "settings.accent": "Accent colour",
+  "settings.compactUi": "Compact toolbar, tabs and top margin",
   "settings.accent.clear": "Reset",
   "shortcut.ctrl": "Ctrl"
 }

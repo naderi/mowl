@@ -156,6 +156,7 @@
   "settings.shortcut.conflict": "Déjà utilisé",
   "settings.shortcut.invalid": "Nécessite Ctrl/Cmd ou Alt ; les touches réservées sont exclues",
   "settings.accent": "Couleur d’accent",
+  "settings.compactUi": "Barre d'outils, onglets et marge supérieure compacts",
   "settings.accent.clear": "Réinitialiser",
   "shortcut.ctrl": "Ctrl"
 }
