@@ -29,6 +29,7 @@ quit_on_last_tab = false    # when true, closing the last tab quits the app inst
 list_marker = "*"           # bullet-list marker written on save: "*" | "-" | "+"
 show_path = false           # show the full file path in the title bar, not just the name
 source_highlight = true     # colour Markdown syntax in the source view
+source_line_numbers = false # show line numbers and change-history markers in the source view
 diagram_engine = "pele"       # "pele" (small and fast, falls back to Mermaid for what it cannot draw) | "mermaid"
 open_last_session = true    # reopen the previous session's tabs on startup
 always_show_tabbar = false  # keep the tab bar visible even with only one file open

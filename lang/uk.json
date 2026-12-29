@@ -127,6 +127,7 @@
   "settings.openLastSession": "Під час запуску відкривати вкладки попереднього сеансу",
   "settings.showPath": "Показувати повний шлях до файлу в заголовку вікна",
   "settings.sourceHighlight": "Підсвічування синтаксису у вигляді вихідного коду",
+  "settings.sourceLineNumbers": "Показувати номери рядків і позначки змін у редакторі та режимі вихідного коду",
   "settings.diagramEngine": "Рушій діаграм (блоки Mermaid)",
   "settings.diagramEngine.hint": "Pele невеликий і швидкий, малює в кольорах теми; якщо він не може намалювати діаграму, його замінює Mermaid.",
   "settings.diagramEngine.pele": "Pele (рекомендовано)",

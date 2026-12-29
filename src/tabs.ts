@@ -7,6 +7,8 @@ import { t } from "./i18n";
 export interface Tab {
   id: string;
   path: string | null;
+  /** Content as originally opened in this session (for saved-line markers). */
+  original: string;
   /** Content as last saved or loaded. */
   saved: string;
   /** Current editor content for this tab. */
@@ -73,6 +75,7 @@ export class TabBar {
     const tab: Tab = {
       id: nextId(),
       path,
+      original: content,
       saved: content,
       content,
       dirty: false,

@@ -26,6 +26,7 @@ export interface PanelSettings {
   open_last_session: boolean;
   show_path: boolean;
   source_highlight: boolean;
+  source_line_numbers: boolean;
   diagram_engine: string;
   list_marker: string;
   editor_font: string;
@@ -115,6 +116,7 @@ const SECTIONS: Section[] = [
       },
       { key: "show_path", kind: "checkbox", label: "settings.showPath" },
       { key: "source_highlight", kind: "checkbox", label: "settings.sourceHighlight" },
+      { key: "source_line_numbers", kind: "checkbox", label: "settings.sourceLineNumbers" },
       {
         key: "diagram_engine",
         kind: "select",

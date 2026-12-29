@@ -187,7 +187,52 @@ body {
 }
 #tab-add:hover { background: var(--hover); color: var(--fg); }
 
-#editor { flex: 1; overflow: auto; min-height: 0; }
+#editor { flex: 1; overflow: auto; min-height: 0; position: relative; }
+#editor-gutter {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 28px;
+  min-height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2;
+  background: var(--bar-bg);
+  border-inline-end: 1px solid var(--border);
+  color: var(--bar-fg);
+  font-family: var(--source-font, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
+  font-size: 10.5px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+#editor-gutter[hidden] { display: none; }
+#editor-gutter .eg-line {
+  position: absolute;
+  inset-inline: 0;
+  padding-inline: 2px 4px;
+  padding-top: 2px;
+  border-inline-end: 2.5px solid transparent;
+  box-sizing: border-box;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+#editor-gutter .eg-line.sg-modified {
+  border-inline-end-color: #e67e22;
+  color: var(--fg);
+  opacity: 1;
+}
+#editor-gutter .eg-line.sg-saved {
+  border-inline-end-color: #2da44e;
+  color: var(--fg);
+  opacity: 1;
+}
+:root[data-theme="dark"] #editor-gutter .eg-line.sg-modified {
+  border-inline-end-color: #f0883e;
+}
+:root[data-theme="dark"] #editor-gutter .eg-line.sg-saved {
+  border-inline-end-color: #3fb950;
+}
 #editor .milkdown {
   height: 100%;
   --crepe-base-font-size: var(--editor-font-size, 16px);
@@ -219,8 +264,64 @@ body {
 #source-wrap {
   flex: 1;
   min-height: 0;
+  display: flex;
   position: relative;
   background: var(--bg);
+}
+#source-wrap[hidden] { display: none; }
+#source-pane {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+#source-gutter {
+  flex: none;
+  min-width: 32px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bar-bg);
+  border-inline-end: 1px solid var(--border);
+  color: var(--bar-fg);
+  font-family: var(--source-font, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
+  font-size: calc(var(--source-font-size, 15px) * 0.82);
+  line-height: 1.7;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+#source-gutter[hidden] { display: none; }
+#source-gutter .sg-line {
+  padding-inline: 4px 5px;
+  border-inline-end: 2.5px solid transparent;
+  box-sizing: border-box;
+}
+#source-gutter .sg-line.sg-modified {
+  border-inline-end-color: #e67e22;
+}
+#source-gutter .sg-line.sg-saved {
+  border-inline-end-color: #2da44e;
+}
+:root[data-theme="dark"] #source-gutter .sg-line.sg-modified {
+  border-inline-end-color: #f0883e;
+}
+:root[data-theme="dark"] #source-gutter .sg-line.sg-saved {
+  border-inline-end-color: #3fb950;
+}
+.sg-measure {
+  position: fixed;
+  top: -99999px;
+  left: -99999px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+#source-wrap.has-gutter #source,
+#source-wrap.has-gutter #source-hl {
+  padding: 28px 20px;
+}
+#source-wrap.has-gutter #source-hl {
+  padding-right: calc(20px + var(--sb-w, 0px));
 }
 #source,
 #source-hl {
@@ -338,6 +439,13 @@ body {
 #app.narrow #editor .milkdown .ProseMirror {
   padding-left: max(24px, calc((100% - var(--column-em, 38) * var(--editor-font-size, 16px)) / 2));
   padding-right: max(24px, calc((100% - var(--column-em, 38) * var(--editor-font-size, 16px)) / 2));
+}
+/* Keep the editor gutter and Crepe's block handle clear of the document text (LTR and RTL). */
+#editor.has-gutter .milkdown .ProseMirror {
+  padding-inline-start: 120px;
+}
+#app.narrow #editor.has-gutter .milkdown .ProseMirror {
+  padding-inline-start: max(68px, calc((100% - var(--column-em, 38) * var(--editor-font-size, 16px)) / 2));
 }
 
 /* Raw HTML rendered as real content (see html-markdown.ts). Anything not

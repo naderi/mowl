@@ -127,6 +127,7 @@
   "settings.openLastSession": "هنگام شروع، زبانه‌های نشست قبلی را دوباره باز کن",
   "settings.showPath": "نمایش مسیر کامل فایل در نوار عنوان",
   "settings.sourceHighlight": "رنگی‌سازی نحو در نمای منبع",
+  "settings.sourceLineNumbers": "نمایش شماره خطوط و نشانگر تغییرات در ویرایشگر و نمای منبع",
   "settings.diagramEngine": "موتور نمودار (بلوک‌های Mermaid)",
   "settings.diagramEngine.hint": "Pele کوچک و سریع است و با رنگ‌های پوسته می‌کشد؛ اگر نتواند نموداری را بکشد، Mermaid جایگزین می‌شود.",
   "settings.diagramEngine.pele": "Pele (پیشنهادی)",

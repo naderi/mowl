@@ -59,8 +59,11 @@
       <nav id="tabs" hidden></nav>
       <main id="editor"></main>
       <div id="source-wrap" hidden>
-        <pre id="source-hl" aria-hidden="true"></pre>
-        <textarea id="source" spellcheck="false"></textarea>
+        <div id="source-gutter" aria-hidden="true" hidden></div>
+        <div id="source-pane">
+          <pre id="source-hl" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false"></textarea>
+        </div>
       </div>
       <div id="settings-hint" hidden></div>
       <div id="open-menu" role="menu" hidden>

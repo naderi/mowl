@@ -8,6 +8,7 @@ import { Editor } from "./editor";
 import { isBareMermaid, wrapBareMermaid, unwrapBareMermaid, setDiagramEngine, type DiagramEngine } from "./mermaid";
 import { TabBar, baseName, type Tab } from "./tabs";
 import { attachSourceHighlight } from "./source-highlight";
+import { attachSourceGutter, attachEditorGutter } from "./source-gutter";
 import {
   applyTheme,
   isColourTheme,
@@ -64,6 +65,7 @@ interface Settings {
   /** Show the full file path (not just the name) in the editor header. */
   show_path: boolean;
   source_highlight: boolean;
+  source_line_numbers: boolean;
   /** Engine for ```mermaid blocks: "pele" (falls back to Mermaid on failure) | "mermaid". */
   diagram_engine: DiagramEngine;
   /** Reopen the previous session's tabs on startup. */
@@ -114,7 +116,9 @@ const editorHost = document.getElementById("editor") as HTMLElement;
 const sourceEl = document.getElementById("source") as HTMLTextAreaElement;
 const sourceWrap = document.getElementById("source-wrap") as HTMLElement;
 const sourceHl = attachSourceHighlight(sourceEl, document.getElementById("source-hl") as HTMLElement);
+const sourceGutter = attachSourceGutter(sourceWrap, sourceEl, document.getElementById("source-gutter") as HTMLElement);
 const editor = new Editor(editorHost);
+const editorGutter = attachEditorGutter(editorHost, () => editor.getBlocks());
 const tabBar = new TabBar(document.getElementById("tabs") as HTMLElement);
 const findBar = new FindBar(editorHost);
 const emojiPicker = new EmojiPicker();
@@ -150,11 +154,18 @@ function readView(): string {
   return sourceMode ? sourceEl.value : editor.getMarkdown();
 }
 
+function refreshSourceGutter(savedTick = false): void {
+  const tab = tabBar.active;
+  sourceGutter.refresh(tab?.original ?? "", tab?.saved ?? "");
+  editorGutter.refresh(tab?.id ?? "", savedTick);
+}
+
 /** Load `md` into the active view (and restore a scroll offset). */
 function writeView(md: string, scrollTop = 0): void {
   if (sourceMode) {
     sourceEl.value = md;
     sourceHl.refresh();
+    refreshSourceGutter();
     sourceEl.scrollTop = scrollTop;
     return;
   }
@@ -162,6 +173,7 @@ function writeView(md: string, scrollTop = 0): void {
   editor.setContent(md);
   requestAnimationFrame(() => {
     editorHost.scrollTop = scrollTop;
+    refreshSourceGutter();
     switching = Math.max(0, switching - 1);
   });
 }
@@ -355,6 +367,7 @@ function markDirtyFromView(): void {
   tab.content = readView();
   tab.dirty = tab.content !== tab.saved;
   tabBar.refreshDirty();
+  refreshSourceGutter();
   updateTitle();
   // No persist here: editing text changes nothing in settings.toml.
 }
@@ -462,6 +475,11 @@ settingsPanel.onChange = (key: SettingKey, value) => {
       break;
     case "source_highlight":
       sourceHl.setEnabled(settings.source_highlight);
+      break;
+    case "source_line_numbers":
+      sourceGutter.setEnabled(settings.source_line_numbers);
+      editorGutter.setEnabled(settings.source_line_numbers);
+      refreshSourceGutter();
       break;
     case "diagram_engine":
       applyDiagramEngine();
@@ -581,6 +599,7 @@ async function openPath(path: string): Promise<void> {
   const cur = tabBar.active;
   if (cur && !cur.path && !cur.dirty && cur.content === "") {
     cur.path = path;
+    cur.original = text;
     cur.saved = text;
     cur.content = text;
     cur.dirty = false;
@@ -677,6 +696,7 @@ async function saveDoc(): Promise<boolean> {
   }
   tab.dirty = false;
   tabBar.refreshDirty();
+  refreshSourceGutter(true);
   updateTitle();
   persistSoon();
   return true;
@@ -1420,6 +1440,8 @@ async function bootstrap(): Promise<void> {
     .catch(() => {});
   applyAppearance();
   sourceHl.setEnabled(settings.source_highlight ?? true);
+  sourceGutter.setEnabled(settings.source_line_numbers ?? false);
+  editorGutter.setEnabled(settings.source_line_numbers ?? false);
   setDiagramEngine(settings.diagram_engine);
   const usesBuiltInTheme =
     settings.theme === "system" ||
@@ -1463,6 +1485,10 @@ async function bootstrap(): Promise<void> {
     settings.show_path = ext.show_path;
     settings.source_highlight = ext.source_highlight;
     sourceHl.setEnabled(settings.source_highlight);
+    settings.source_line_numbers = ext.source_line_numbers ?? false;
+    sourceGutter.setEnabled(settings.source_line_numbers);
+    editorGutter.setEnabled(settings.source_line_numbers);
+    refreshSourceGutter();
     if (ext.diagram_engine !== settings.diagram_engine) {
       settings.diagram_engine = ext.diagram_engine;
       applyDiagramEngine();

@@ -222,6 +222,60 @@ export class Editor {
     return (this.crepe?.getMarkdown() ?? "").replace(/\n{2,}$/, "\n");
   }
 
+  /** Stable per-block entries straight from ProseMirror's document tree via
+   *  `view.nodeDOM(pos)` (top-level nodes + flattened list items). Immune to
+   *  dynamic DOM chrome (CodeMirror widgets, line numbers, Copy button,
+   *  Mermaid SVG, KaTeX MathML, placeholders) and immune to `<br />` / HTML
+   *  node-count mismatches between `pm.children` and `doc`. */
+  getBlocks(): { el: HTMLElement; key: string; nestedStart: HTMLElement | null }[] {
+    const view = this.view();
+    if (!view) return [];
+    const out: { el: HTMLElement; key: string; nestedStart: HTMLElement | null }[] = [];
+    const walk = (parent: { forEach: (cb: (node: any, offset: number) => void) => void }, contentStart: number) => {
+      parent.forEach((node, offset) => {
+        const pos = contentStart + offset;
+        const name: string = node.type.name;
+        if (name === "bullet_list" || name === "ordered_list") {
+          walk(node, pos + 1);
+        } else if (name === "list_item") {
+          let own = "";
+          const nested: { node: any; contentStart: number; pos: number }[] = [];
+          node.forEach((child: any, childOffset: number) => {
+            const childPos = pos + 1 + childOffset;
+            if (child.type.name === "bullet_list" || child.type.name === "ordered_list") {
+              nested.push({ node: child, contentStart: childPos + 1, pos: childPos });
+            } else {
+              own += child.textContent;
+            }
+          });
+          const dom = view.nodeDOM(pos);
+          if (dom instanceof HTMLElement) {
+            const nestedDom = nested.length ? view.nodeDOM(nested[0].pos) : null;
+            out.push({
+              el: dom,
+              key: `list_item\u0000${node.attrs?.checked ?? ""}\u0000${own}`,
+              nestedStart: nestedDom instanceof HTMLElement ? nestedDom : null,
+            });
+          }
+          for (const sub of nested) walk(sub.node, sub.contentStart);
+        } else {
+          const dom = view.nodeDOM(pos);
+          if (!(dom instanceof HTMLElement)) return;
+          const lang = typeof node.attrs?.language === "string" ? node.attrs.language : "";
+          const src = typeof node.attrs?.src === "string" ? node.attrs.src : "";
+          const level = typeof node.attrs?.level === "number" ? String(node.attrs.level) : "";
+          out.push({
+            el: dom,
+            key: `${name}\u0000${level}:${lang}:${src}\u0000${node.textContent}`,
+            nestedStart: null,
+          });
+        }
+      });
+    };
+    walk(view.state.doc, 0);
+    return out;
+  }
+
   setSpellcheck(on: boolean): void {
     this.host
       .querySelector(".ProseMirror")

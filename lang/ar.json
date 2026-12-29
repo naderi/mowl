@@ -127,6 +127,7 @@
   "settings.openLastSession": "إعادة فتح تبويبات الجلسة السابقة عند بدء التشغيل",
   "settings.showPath": "إظهار المسار الكامل للملف في شريط العنوان",
   "settings.sourceHighlight": "تلوين الصياغة في عرض المصدر",
+  "settings.sourceLineNumbers": "إظهار أرقام الأسطر وعلامات التغيير في المحرر وعرض المصدر",
   "settings.diagramEngine": "محرك المخططات (كتل Mermaid)",
   "settings.diagramEngine.hint": "Pele صغير وسريع ويرسم بألوان السمة؛ وإذا تعذّر عليه رسم مخطط يتولى Mermaid ذلك.",
   "settings.diagramEngine.pele": "Pele (موصى به)",

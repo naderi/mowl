@@ -127,6 +127,7 @@
   "settings.openLastSession": "Riapri all’avvio le schede della sessione precedente",
   "settings.showPath": "Mostra il percorso completo del file nella barra del titolo",
   "settings.sourceHighlight": "Evidenziazione della sintassi nella vista sorgente",
+  "settings.sourceLineNumbers": "Mostra numeri di riga e indicatori di modifica nell’editor e nella vista sorgente",
   "settings.diagramEngine": "Motore dei diagrammi (blocchi Mermaid)",
   "settings.diagramEngine.hint": "Pele è piccolo e veloce e disegna con i colori del tema; se non riesce a disegnare un diagramma, subentra Mermaid.",
   "settings.diagramEngine.pele": "Pele (consigliato)",

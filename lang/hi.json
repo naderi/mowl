@@ -127,6 +127,7 @@
   "settings.openLastSession": "शुरू होने पर पिछले सत्र के टैब फिर से खोलें",
   "settings.showPath": "शीर्षक पट्टी में पूरा फ़ाइल पथ दिखाएँ",
   "settings.sourceHighlight": "स्रोत दृश्य में सिंटैक्स हाइलाइटिंग",
+  "settings.sourceLineNumbers": "संपादक और स्रोत दृश्य में पंक्ति संख्या और परिवर्तन चिह्न दिखाएँ",
   "settings.diagramEngine": "आरेख इंजन (Mermaid ब्लॉक)",
   "settings.diagramEngine.hint": "Pele छोटा और तेज़ है और थीम के रंगों में चित्र बनाता है; यदि वह कोई आरेख नहीं बना पाता तो Mermaid काम सँभालता है।",
   "settings.diagramEngine.pele": "Pele (अनुशंसित)",
