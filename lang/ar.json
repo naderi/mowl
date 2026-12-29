@@ -70,6 +70,7 @@
   "editor.placeholder": "اكتب هنا — «/» للكتل، وزر ⠿ لتغيير الكتلة الحالية",
   "editor.highlight": "تمييز",
   "settings.title": "الإعدادات",
+  "settings.search": "البحث في الإعدادات…",
   "settings.savedNote": "تُحفظ التغييرات فورًا.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "اللغة والمظهر",

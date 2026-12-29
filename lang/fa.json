@@ -70,6 +70,7 @@
   "editor.placeholder": "اینجا بنویسید — «/» برای بلوک‌ها، دکمه ⠿ برای تغییر بلوک فعلی",
   "editor.highlight": "نشانه‌گذاری",
   "settings.title": "تنظیمات",
+  "settings.search": "جستجو در تنظیمات…",
   "settings.savedNote": "تغییرات بلافاصله ذخیره می‌شوند.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "زبان و ظاهر",

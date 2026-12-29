@@ -70,6 +70,7 @@
   "editor.placeholder": "Пишите здесь — «/» для блоков, кнопка ⠿ меняет текущий блок",
   "editor.highlight": "Выделить",
   "settings.title": "Настройки",
+  "settings.search": "Поиск в настройках…",
   "settings.savedNote": "Изменения сохраняются сразу.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "Язык и оформление",

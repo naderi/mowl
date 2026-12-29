@@ -70,6 +70,7 @@
   "editor.placeholder": "כתבו כאן — ״/״ לבלוקים, הכפתור ⠿ משנה את הבלוק הנוכחי",
   "editor.highlight": "הדגשה",
   "settings.title": "הגדרות",
+  "settings.search": "חפש בהגדרות…",
   "settings.savedNote": "שינויים נשמרים מיד.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "שפה ומראה",

@@ -70,6 +70,7 @@
   "editor.placeholder": "Écrivez ici — « / » pour les blocs, le bouton ⠿ pour modifier le bloc actuel",
   "editor.highlight": "Surligner",
   "settings.title": "Paramètres",
+  "settings.search": "Rechercher dans les paramètres…",
   "settings.savedNote": "Les modifications sont enregistrées immédiatement.",
   "settings.fileAt": "settings.toml : {path}",
   "settings.section.appearance": "Langue et apparence",

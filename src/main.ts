@@ -519,7 +519,46 @@ settingsPanel.onCheckUpdates = async () => {
   await updater.check(false);
   return updater.summary();
 };
-settingsPanel.onClose = () => (sourceMode ? sourceEl : editor).focus();
+settingsPanel.onClose = () => {
+  const scroller = sourceMode ? sourceEl : editorHost;
+  const saved = scroller.scrollTop;
+  let active = true;
+  const cleanup = () => {
+    if (!active) return;
+    active = false;
+    scroller.removeEventListener("scroll", onScroll);
+    scroller.removeEventListener("wheel", cleanup);
+    scroller.removeEventListener("pointerdown", cleanup);
+    window.removeEventListener("keydown", onKey, true);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (
+      e.key === "ArrowUp" || e.key === "ArrowDown" ||
+      e.key === "PageUp" || e.key === "PageDown" ||
+      e.key === "Home" || e.key === "End" || e.key === " "
+    ) {
+      cleanup();
+    }
+  };
+  const onScroll = () => {
+    if (active && scroller.scrollTop !== saved) scroller.scrollTop = saved;
+  };
+  scroller.addEventListener("scroll", onScroll, { passive: true });
+  scroller.addEventListener("wheel", cleanup, { once: true, passive: true });
+  scroller.addEventListener("pointerdown", cleanup, { once: true, passive: true });
+  window.addEventListener("keydown", onKey, { capture: true, passive: true });
+  if (sourceMode) {
+    sourceEl.focus({ preventScroll: true });
+  } else {
+    editor.focus(true);
+  }
+  onScroll();
+  requestAnimationFrame(onScroll);
+  window.setTimeout(() => {
+    onScroll();
+    cleanup();
+  }, 560);
+};
 
 sourceEl.addEventListener("input", () => {
   if (sourceMode) markDirtyFromView();
@@ -1092,7 +1131,7 @@ function wireShortcuts(): void {
       ) {
         if (settingsPanel.isOpen) {
           e.preventDefault();
-          settingsPanel.close();
+          if (!settingsPanel.clearSearch()) settingsPanel.close();
           return;
         }
         if (emojiPicker.isOpen) {

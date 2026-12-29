@@ -70,6 +70,7 @@
   "editor.placeholder": "Hier schreiben — „/“ für Blöcke, den ⠿-Knopf für den aktuellen Block",
   "editor.highlight": "Markieren",
   "settings.title": "Einstellungen",
+  "settings.search": "Einstellungen durchsuchen…",
   "settings.savedNote": "Änderungen werden sofort gespeichert.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "Sprache & Darstellung",

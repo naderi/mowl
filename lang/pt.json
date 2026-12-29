@@ -70,6 +70,7 @@
   "editor.placeholder": "Escreva aqui — “/” para blocos, o botão ⠿ para alterar o atual",
   "editor.highlight": "Realçar",
   "settings.title": "Configurações",
+  "settings.search": "Pesquisar configurações…",
   "settings.savedNote": "As alterações são salvas imediatamente.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "Idioma e aparência",

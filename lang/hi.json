@@ -70,6 +70,7 @@
   "editor.placeholder": "यहाँ लिखें — ब्लॉक के लिए “/”, मौजूदा ब्लॉक बदलने के लिए ⠿ बटन",
   "editor.highlight": "हाइलाइट",
   "settings.title": "सेटिंग्स",
+  "settings.search": "सेटिंग्स खोजें…",
   "settings.savedNote": "परिवर्तन तुरंत सहेज लिए जाते हैं।",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "भाषा और रूप",

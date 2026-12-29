@@ -70,6 +70,7 @@
   "editor.placeholder": "Write here — “/” for blocks, the ⠿ button to change the current one",
   "editor.highlight": "Highlight",
   "settings.title": "Settings",
+  "settings.search": "Search settings…",
   "settings.savedNote": "Changes are saved immediately.",
   "settings.fileAt": "settings.toml: {path}",
   "settings.section.appearance": "Language & appearance",

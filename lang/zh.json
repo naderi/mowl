@@ -70,6 +70,7 @@
   "editor.placeholder": "在此书写 — 输入“/”插入块，点击 ⠿ 按钮更改当前块",
   "editor.highlight": "高亮",
   "settings.title": "设置",
+  "settings.search": "搜索设置…",
   "settings.savedNote": "更改会立即保存。",
   "settings.fileAt": "settings.toml：{path}",
   "settings.section.appearance": "语言与外观",
