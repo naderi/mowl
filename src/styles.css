@@ -83,6 +83,20 @@ body {
   cursor: default;
   pointer-events: none;
 }
+#btn-save { position: relative; }
+#actions button#btn-save.dirty { color: var(--dirty, #d9483b); }
+#btn-save.dirty::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dirty, #d9483b);
+  box-shadow: 0 0 0 2px var(--bar-bg);
+}
+:root[data-theme="dark"] { --dirty: #f06458; }
 #width-group { display: flex; align-items: center; gap: 2px; }
 #width-group[hidden] { display: none; }
 #width-group button { width: 26px; height: 26px; }
@@ -155,9 +169,14 @@ body {
 }
 #tabs .tab-name { overflow: hidden; text-overflow: ellipsis; }
 #tabs .tab.dirty .tab-name::before {
-  content: "•";
-  margin-right: 4px;
-  color: var(--fg);
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  border-radius: 999px;
+  background: var(--dirty, #d9483b);
+  vertical-align: middle;
 }
 #tabs .tab-close {
   border: 0;
@@ -920,6 +939,64 @@ body.mowl-file-drag::after {
   color: var(--bar-fg);
   font-family: var(--source-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   word-break: break-all;
+}
+
+/* --- Unsaved changes dialog --- */
+#save-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+#save-dialog[hidden] { display: none; }
+.save-dialog-card {
+  width: min(380px, calc(100vw - 32px));
+  padding: 20px 22px 18px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.save-dialog-msg {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.save-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.save-dialog-btn {
+  min-height: 30px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.save-dialog-btn:hover { background: var(--hover); }
+.save-dialog-btn:focus,
+.save-dialog-btn:focus-visible {
+  outline: 2px solid var(--accent, #4a7dff);
+  outline-offset: 1px;
+}
+.save-dialog-primary {
+  border-color: color-mix(in srgb, var(--accent, #4a7dff) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent, #4a7dff) 12%, var(--bg));
+  font-weight: 500;
+}
+.save-dialog-primary:hover {
+  background: color-mix(in srgb, var(--accent, #4a7dff) 20%, var(--bg));
 }
 
 /* Pele diagrams take their colours from the editor theme (no redraw needed after a theme change) */

@@ -322,6 +322,7 @@ function updateTitle(): void {
   const mark = tab?.dirty ? "• " : "";
   const name = baseName(tab?.path ?? null);
   const shown = settings?.show_path && tab?.path ? tab.path : name;
+  document.getElementById("btn-save")?.classList.toggle("dirty", !!tab?.dirty);
   void win.setTitle(`${mark}${shown} — Mowl`);
 }
 
@@ -409,11 +410,15 @@ tabBar.onActivate = (next: Tab, prev: Tab | null) => {
 
 tabBar.onCloseRequest = async (tab: Tab) => {
   if (tab.dirty) {
-    const discard = await ask(
-      t("dialog.discardChanges", { name: baseName(tab.path) }),
-      { title: "Mowl", kind: "warning" },
+    const choice = await confirmSave(
+      t("dialog.saveChanges", { name: baseName(tab.path) }),
     );
-    if (!discard) return;
+    if (choice === "cancel") return;
+    if (choice === "save") {
+      if (tabBar.activeId !== tab.id) tabBar.activate(tab.id);
+      const saved = await saveDoc();
+      if (!saved) return;
+    }
   }
   if (closing || !tabBar.tabs.some((x) => x.id === tab.id)) return; // the dialog was open for a while
   if (settings.quit_on_last_tab && tabBar.tabs.length <= 1) {
@@ -709,7 +714,7 @@ async function closeActiveTab(): Promise<void> {
 }
 
 function stepTab(delta: 1 | -1): void {
-  if (settingsPanel.isOpen || !aboutEl.hidden) return;
+  if (settingsPanel.isOpen || !aboutEl.hidden || !saveDialogEl.hidden) return;
   tabBar.step(delta);
 }
 
@@ -974,6 +979,40 @@ function openFind(withReplace: boolean): void {
 // --- about panel --------------------------------------------------------
 
 const aboutEl = document.getElementById("about") as HTMLElement;
+const saveDialogEl = document.getElementById("save-dialog") as HTMLElement;
+const saveDialogMsgEl = document.getElementById("save-dialog-msg") as HTMLElement;
+const saveDialogSaveBtn = document.getElementById("save-dialog-save") as HTMLButtonElement;
+const saveDialogDiscardBtn = document.getElementById("save-dialog-discard") as HTMLButtonElement;
+const saveDialogCancelBtn = document.getElementById("save-dialog-cancel") as HTMLButtonElement;
+
+type SaveChoice = "save" | "discard" | "cancel";
+let resolveSaveDialog: ((choice: SaveChoice) => void) | null = null;
+
+function finishSaveDialog(choice: SaveChoice): void {
+  const resolve = resolveSaveDialog;
+  resolveSaveDialog = null;
+  saveDialogEl.hidden = true;
+  if (resolve) resolve(choice);
+}
+
+function confirmSave(msg: string): Promise<SaveChoice> {
+  if (resolveSaveDialog) finishSaveDialog("cancel");
+  findBar.close();
+  closePopupMenus();
+  saveDialogMsgEl.textContent = msg;
+  saveDialogEl.hidden = false;
+  saveDialogSaveBtn.focus();
+  return new Promise<SaveChoice>((resolve) => {
+    resolveSaveDialog = resolve;
+  });
+}
+
+saveDialogSaveBtn.addEventListener("click", () => finishSaveDialog("save"));
+saveDialogDiscardBtn.addEventListener("click", () => finishSaveDialog("discard"));
+saveDialogCancelBtn.addEventListener("click", () => finishSaveDialog("cancel"));
+saveDialogEl.addEventListener("click", (e) => {
+  if (e.target === saveDialogEl) finishSaveDialog("cancel");
+});
 
 function openAbout(): void {
   findBar.close();
@@ -1083,6 +1122,28 @@ function wireShortcuts(): void {
     (e) => {
       // A shortcut field in the settings panel is recording this key press.
       if (settingsPanel.isCapturingShortcut) return;
+
+      if (!saveDialogEl.hidden) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          finishSaveDialog("cancel");
+          return;
+        }
+        const buttons = [saveDialogSaveBtn, saveDialogDiscardBtn, saveDialogCancelBtn];
+        const idx = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        const rtl = getComputedStyle(saveDialogEl).direction === "rtl";
+        let next = -1;
+        if (e.key === "ArrowRight") next = ((idx < 0 ? 0 : idx) + (rtl ? -1 : 1) + buttons.length) % buttons.length;
+        else if (e.key === "ArrowLeft") next = ((idx < 0 ? 0 : idx) + (rtl ? 1 : -1) + buttons.length) % buttons.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = buttons.length - 1;
+        else if (e.key === "Tab") next = ((idx < 0 ? 0 : idx) + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+        if (next >= 0) {
+          e.preventDefault();
+          buttons[next].focus();
+        }
+        return;
+      }
 
       // Esc-to-quit (opt-in). Runs after the block menu's own Esc handler,
       // which stops propagation while it is open.
@@ -1250,14 +1311,24 @@ let closing = false;
 async function quitApp(alreadyAsked = false): Promise<void> {
   if (closing) return;
   closing = true;
-  if (!alreadyAsked && tabBar.tabs.some((tab) => tab.dirty)) {
-    const quit = await ask(t("dialog.unsavedQuit"), {
-      title: "Mowl",
-      kind: "warning",
-    });
-    if (!quit) {
-      closing = false;
-      return;
+  if (!alreadyAsked) {
+    for (const tab of [...tabBar.tabs]) {
+      if (!tab.dirty) continue;
+      if (tabBar.activeId !== tab.id) tabBar.activate(tab.id);
+      const choice = await confirmSave(
+        t("dialog.saveChanges", { name: baseName(tab.path) }),
+      );
+      if (choice === "cancel") {
+        closing = false;
+        return;
+      }
+      if (choice === "save") {
+        const saved = await saveDoc();
+        if (!saved) {
+          closing = false;
+          return;
+        }
+      }
     }
   }
   await captureGeometry();
